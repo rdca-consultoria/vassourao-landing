@@ -1,1 +1,34 @@
 @import "tailwindcss";
+@tailwind utilities;
+
+@theme {
+    --color-vcc-dark: #000000;
+    --color-vcc-light: #ffffff;
+
+    --font-heading: "Inter", "Arial Black", sans-serif;
+    --font-body: "Georgia", "Merriweather", serif;
+}
+
+@layer base {
+    html {
+        @apply bg-white text-vcc-dark antialiased font-body;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-heading font-black uppercase tracking-tight text-vcc-dark;
+    }
+}
+
+@layer utilities {
+    /* Generates the exact VCC retro cycling jersey polka dot pattern */
+    .bg-vcc-dots {
+        background-color: #000000;
+        background-image: radial-gradient(#ffffff 22%, transparent 24%);
+        background-size: 44px 44px;
+    }
+
+    /* Creates the diagonal badge cut on the top left */
+    .vcc-corner-badge {
+        clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+}
