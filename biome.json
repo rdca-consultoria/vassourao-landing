@@ -18,11 +18,30 @@
 			"recommended": true
 		}
 	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"html": {
+		"experimentalFullSupportEnabled": true
+	},
 	"javascript": {
 		"formatter": {
+			"enabled": true,
 			"quoteStyle": "double"
 		}
 	},
+	"overrides": [
+		{
+			"includes": ["*.astro"],
+			"javascript": {
+				"parser": {
+					"unsafeParameterDecoratorsEnabled": true
+				}
+			}
+		}
+	],
 	"assist": {
 		"enabled": true,
 		"actions": {
