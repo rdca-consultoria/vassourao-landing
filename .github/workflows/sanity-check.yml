@@ -19,7 +19,7 @@ jobs:
       - name: Audit dependencies
         run: pnpm audit -P --audit-level high
 
-  build-and-test:
+  build-and-lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -31,6 +31,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build website
         run: pnpm build
+      - name: Lint and Format with BiomeJs
+        run: pnpx @biomejs/biome check
 
   test:
     timeout-minutes: 60
