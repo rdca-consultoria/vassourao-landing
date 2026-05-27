@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test';
+
+test.describe('vassourão.cc landing page', () => {
+  test('should have a title', async ({page}) => {
+    await page.goto("/");
+    await expect(page).toHaveTitle(/Vassourão/);
+  })
+
+  test('should have a section about the group', async ({page}) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", {name: /Quem Somos/})).toBeVisible();
+  })
+
+  test('should have a section about its highlights', async ({page}) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", {name: /Vassourão em Números/})).toBeVisible();
+  })
+
+  test('should have a copyright at the footer', async ({page}) => {
+    await page.goto("/");
+    const footerElement = page.getByTestId('copyright-footer');
+    await expect(footerElement).toBeVisible();
+    await expect(footerElement).toHaveText(/Copyright/);
+  })
+})
