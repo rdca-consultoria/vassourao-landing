@@ -1,33 +1,39 @@
 ---
-import '../styles/global.css'
+/** biome-ignore-all lint/correctness/noUnusedImports: wrong feedback due to experimental support */
+import "../styles/global.css";
+import Dados from "../components/Dados.astro";
+import Footer from "../components/Footer.astro";
 import Head from "../components/Head.astro";
 import Quem from "../components/Quem.astro";
-import Footer from "../components/Footer.astro";
 ---
 
 <html lang="pt-BR">
 <head>
     <title>Vassourão Cycling Club</title>
-    <link rel="canonical" href="https://vassourao.cc" />
+    <link rel="canonical" href="https://vassourao.cc"/>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width"/>
-    <meta name="description" content="Página oficial do Vassourão Cycling Club (VCC). Conheça a história, estatísticas, métricas do Instagram e o impacto do maior pelotão de ciclismo de estrada de Curitiba." />
-    <meta name="keywords" content="Vassourão Cycling Club, VCC, ciclismo de estrada Curitiba, pelotão de ciclismo, ciclismo Curitiba" />
-    <meta name="author" content="Vassourão Cycling Club" />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://vassourao.cc" />
-    <meta property="og:title" content="Vassourão Cycling Club" />
-    <meta property="og:description" content="Explore as métricas, engajamento orgânico e a força da comunidade do Vassourão Cycling Club em Curitiba. Acesse nosso site oficial." />
-    <meta property="og:image" content="https://vassourao.cc/_astro/logo_vcc.C33G98fS_1IonKP.webp" />
-    <meta property="og:image:alt" content="Logo do Vassourão Cycling Club com o fantasma e a vassoura" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="Vassourão Cycling Club" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://vassourao.cc" />
-    <meta name="twitter:title" content="Vassourão Cycling Club" />
-    <meta name="twitter:description" content="Explore as métricas, engajamento orgânico e a força da comunidade do Vassourão Cycling Club em Curitiba. Acesse nosso site oficial." />
-    <meta name="twitter:image" content="https://vassourao.cc/_astro/logo_vcc.C33G98fS_1IonKP.webp" />
+    <meta name="description"
+          content="Página oficial do Vassourão Cycling Club (VCC). Conheça a história, estatísticas, métricas do Instagram e o impacto do maior pelotão de ciclismo de estrada de Curitiba."/>
+    <meta name="keywords"
+          content="Vassourão Cycling Club, VCC, ciclismo de estrada Curitiba, pelotão de ciclismo, ciclismo Curitiba"/>
+    <meta name="author" content="Vassourão Cycling Club"/>
+    <meta name="robots" content="index, follow"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="https://vassourao.cc"/>
+    <meta property="og:title" content="Vassourão Cycling Club"/>
+    <meta property="og:description"
+          content="Explore as métricas, engajamento orgânico e a força da comunidade do Vassourão Cycling Club em Curitiba. Acesse nosso site oficial."/>
+    <meta property="og:image" content="https://vassourao.cc/_astro/logo_vcc.C33G98fS_1IonKP.webp"/>
+    <meta property="og:image:alt" content="Logo do Vassourão Cycling Club com o fantasma e a vassoura"/>
+    <meta property="og:locale" content="pt_BR"/>
+    <meta property="og:site_name" content="Vassourão Cycling Club"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:url" content="https://vassourao.cc"/>
+    <meta name="twitter:title" content="Vassourão Cycling Club"/>
+    <meta name="twitter:description"
+          content="Explore as métricas, engajamento orgânico e a força da comunidade do Vassourão Cycling Club em Curitiba. Acesse nosso site oficial."/>
+    <meta name="twitter:image" content="https://vassourao.cc/_astro/logo_vcc.C33G98fS_1IonKP.webp"/>
 </head>
 <body class="relative min-h-screen">
 
@@ -41,37 +47,7 @@ import Footer from "../components/Footer.astro";
     </section>
 
     <section class="space-y-12">
-        <div class="border-b-4 border-vcc-dark pb-4">
-            <h2 class="text-4xl font-black">Vassourão no Instagram</h2>
-            <p class="text-sm font-mono tracking-tight text-neutral-600 mt-1">@vassourao.ciclismo</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12 text-lg font-heading font-bold">
-            <div class="flex items-center space-x-4">
-                <span class="text-2xl">❤️</span>
-                <span>7.000 likes no post de maior sucesso</span>
-            </div>
-            <div class="flex items-center space-x-4">
-                <span class="text-2xl">🚴‍♂️</span>
-                <span>1.500 seguidores</span>
-            </div>
-            <div class="flex items-center space-x-4">
-                <span class="text-2xl">⭐</span>
-                <span>215.000 visualizações <span class="text-neutral-500 font-normal text-sm block md:inline">(fev/mar 2026)</span></span>
-            </div>
-            <div class="flex items-center space-x-4">
-                <span class="text-2xl">🔄</span>
-                <span>5.5 mil interações</span>
-            </div>
-            <div class="flex items-center space-x-4">
-                <span class="text-2xl">📶</span>
-                <span>18.500 contas alcançadas</span>
-            </div>
-            <div class="flex items-center space-x-4">
-                <span class="text-2xl">👥</span>
-                <span>85% homens e 15% mulheres</span>
-            </div>
-        </div>
+        <Dados/>
 
         <div class="bg-neutral-50 p-6 border-2 border-vcc-dark max-w-xl space-y-4">
             <h4 class="text-sm font-bold tracking-wider uppercase text-neutral-500">Faixas Etárias</h4>
@@ -112,7 +88,7 @@ import Footer from "../components/Footer.astro";
             </p>
         </div>
     </section>
-    <Footer />
 </main>
+<Footer/>
 </body>
 </html>
