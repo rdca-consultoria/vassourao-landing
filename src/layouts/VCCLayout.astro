@@ -1,0 +1,50 @@
+---
+/** biome-ignore-all lint/correctness/noUnusedImports: wrong feedback due to experimental support */
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Head from "../components/Head.astro";
+---
+
+<html lang="pt-BR">
+<head>
+    <title>Vassourão Cycling Club</title>
+    <link rel="canonical" href="https://vassourao.cc"/>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width"/>
+    <meta name="description"
+          content="Página oficial do Vassourão Cycling Club (VCC). Conheça a história, estatísticas, métricas do Instagram e o impacto do maior pelotão de ciclismo de estrada de Curitiba."/>
+    <meta name="keywords"
+          content="Vassourão Cycling Club, VCC, ciclismo de estrada Curitiba, pelotão de ciclismo, ciclismo Curitiba"/>
+    <meta name="author" content="Vassourão Cycling Club"/>
+    <meta name="robots" content="index, follow"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="https://vassourao.cc"/>
+    <meta property="og:title" content="Vassourão Cycling Club"/>
+    <meta property="og:description"
+          content="Explore as métricas, engajamento orgânico e a força da comunidade do Vassourão Cycling Club em Curitiba. Acesse nosso site oficial."/>
+    <meta property="og:image" content="https://vassourao.cc/_astro/logo_vcc.C33G98fS_1IonKP.webp"/>
+    <meta property="og:image:alt" content="Logo do Vassourão Cycling Club com o fantasma e a vassoura"/>
+    <meta property="og:locale" content="pt_BR"/>
+    <meta property="og:site_name" content="Vassourão Cycling Club"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:url" content="https://vassourao.cc"/>
+    <meta name="twitter:title" content="Vassourão Cycling Club"/>
+    <meta name="twitter:description"
+          content="Explore as métricas, engajamento orgânico e a força da comunidade do Vassourão Cycling Club em Curitiba. Acesse nosso site oficial."/>
+    <meta name="twitter:image" content="https://vassourao.cc/_astro/logo_vcc.C33G98fS_1IonKP.webp"/>
+</head>
+<body class="relative min-h-screen">
+
+<div class="absolute top-0 left-0 w-48 h-48 sm:w-64 sm:h-64 bg-vcc-dots vcc-corner-badge z-10 shadow-md"></div>
+
+<main class="max-w-4xl mx-auto px-6 pt-36 pb-24 space-y-12">
+
+    <nav class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <Head/>
+    </nav>
+
+    <slot/>
+</main>
+<Footer/>
+</body>
+</html>
