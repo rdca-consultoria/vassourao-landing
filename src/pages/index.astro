@@ -5,6 +5,7 @@ import Dados from "../components/Dados.astro";
 import Footer from "../components/Footer.astro";
 import Head from "../components/Head.astro";
 import Quem from "../components/Quem.astro";
+import Instagram from "../components/Instagram.astro";
 ---
 
 <html lang="pt-BR">
@@ -48,45 +49,7 @@ import Quem from "../components/Quem.astro";
 
     <section class="space-y-12">
         <Dados/>
-
-        <div class="bg-neutral-50 p-6 border-2 border-vcc-dark max-w-xl space-y-4">
-            <h4 class="text-sm font-bold tracking-wider uppercase text-neutral-500">Faixas Etárias</h4>
-
-            <div class="space-y-3 font-heading font-bold text-sm">
-                <div>
-                    <div class="flex justify-between mb-1"><span>35 a 44</span> <span>29%</span></div>
-                    <div class="w-full bg-neutral-200 h-6">
-                        <div class="bg-vcc-dark h-6" style="width: 29%"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="flex justify-between mb-1"><span>25 a 34</span> <span>25%</span></div>
-                    <div class="w-full bg-neutral-200 h-6">
-                        <div class="bg-vcc-dark h-6" style="width: 25%"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="flex justify-between mb-1"><span>45 a 54</span> <span>24%</span></div>
-                    <div class="w-full bg-neutral-200 h-6">
-                        <div class="bg-vcc-dark h-6" style="width: 24%"></div>
-                    </div>
-                </div>
-                <div>
-                    <div class="flex justify-between mb-1"><span>55 a 64</span> <span>8%</span></div>
-                    <div class="w-full bg-neutral-200 h-6">
-                        <div class="bg-vcc-dark h-6" style="width: 8%"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="border-l-8 border-vcc-dark pl-6 py-2 max-w-3xl">
-            <p class="font-body text-xl italic text-neutral-800 leading-relaxed">
-                O perfil do <strong class="font-heading not-italic font-black">Vassourão Cycling Club</strong> passou
-                nos últimos 90 dias por um crescimento de <strong>25%</strong> em seu número de seguidores e de <strong>364%</strong>
-                nas interações. Estes marcos foram atingidos de forma <strong>100% orgânica</strong>.
-            </p>
-        </div>
+        <Instagram/>
     </section>
 </main>
 <Footer/>
