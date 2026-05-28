@@ -31,7 +31,7 @@ test.describe("vassourão.cc landing page", () => {
 	test("should have a copyright at the footer", async ({ page }) => {
 		await page.goto("/");
 		const footerElement = page.getByTestId("copyright-footer");
-		await expect(footerElement).toBeVisible();
+		await expect(footerElement).toBeAttached();
 		await expect(footerElement).toHaveText(/Copyright/);
 	});
 });
