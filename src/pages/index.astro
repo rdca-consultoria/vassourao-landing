@@ -6,6 +6,7 @@ import Footer from "../components/Footer.astro";
 import Head from "../components/Head.astro";
 import Quem from "../components/Quem.astro";
 import Instagram from "../components/Instagram.astro";
+import Cases from "../components/Cases.astro";
 ---
 
 <html lang="pt-BR">
@@ -40,7 +41,7 @@ import Instagram from "../components/Instagram.astro";
 
 <div class="absolute top-0 left-0 w-48 h-48 sm:w-64 sm:h-64 bg-vcc-dots vcc-corner-badge z-10 shadow-md"></div>
 
-<main class="max-w-4xl mx-auto px-6 pt-36 pb-24 space-y-32">
+<main class="max-w-4xl mx-auto px-6 pt-36 pb-24 space-y-12">
 
     <section class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         <Head/>
@@ -51,6 +52,8 @@ import Instagram from "../components/Instagram.astro";
         <Dados/>
         <Instagram/>
     </section>
+
+    <Cases/>
 </main>
 <Footer/>
 </body>
