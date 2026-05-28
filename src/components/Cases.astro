@@ -1,0 +1,78 @@
+---
+import {Image} from "astro:assets";
+import aeromonday from "../assets/aeromonday.png";
+import rapha from "../assets/rapha_500.png";
+import speedway from "../assets/speedway.png";
+import carnafolia from "../assets/vcc_carnaval.png"
+---
+<section>
+    <div class="pt-8 border-b-4 border-vcc-dark pb-4 text-left">
+        <h2 class="text-3xl font-black">Cases de Sucesso</h2>
+        <p class="text-sm font-mono tracking-tight text-neutral-600 mt-1"
+        >
+            Alguns de nossos melhores eventos!
+        </p>
+    </div>
+
+    <div class="mt-4 space-y-8">
+
+        <div class="text-left space-y-2">
+            <h3 class="text-2xl font-bold border-b-4 border-vcc-dark inline-block">AeroMonday</h3>
+            <div class="flex flex-row items-center gap-6 p-2">
+                <Image src={aeromonday} alt="..." class="w-32 h-32 aspect-square shrink-0 object-contain"/>
+                <p class="font-body text-neutral-800 text-lg leading-relaxed space-y-4">
+                    <strong>Criado em 2022</strong>, é um treino noturno, <strong>aberto à comunidade</strong>, que
+                    acontece às segundas-feiras. Reúne
+                    semanalmente diversos ciclistas dos mais variados níveis de experiência e tornou-se <i>“um clássico
+                    da
+                    noite curitibana”</i>, como diz seu idealizador.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-right space-y-2">
+            <h3 class="text-2xl font-bold border-b-4 border-vcc-dark inline-block">Speedway</h3>
+            <div class="flex flex-row-reverse items-center gap-6 p-2">
+                <Image src={speedway} alt="..." class="w-44 h-44 aspect-square shrink-0 object-contain"/>
+                <p class="font-body text-neutral-800 text-lg leading-relaxed space-y-4">
+                    <strong>Criado em 2025</strong>, seguindo o exemplo do Aeromonday, também é um treino noturno
+                    <strong>aberto</strong>. Acontece às
+                    quartas-feiras, na avenida João Leopoldo Jacomel, com ritmo forte e constante, reúne ciclistas de
+                    nível intermediário e mais.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-left space-y-2">
+            <h3 class="text-2xl font-bold border-b-4 border-vcc-dark inline-block">Rapha 500</h3>
+            <div class="flex flex-row items-center gap-6 p-2">
+                <Image src={rapha} alt="..." class="w-44 h-44 aspect-square shrink-0 object-contain"/>
+                <p class="font-body text-neutral-800 text-lg leading-relaxed space-y-4">
+                    Evento digital de nível mundial, foi organizado de forma espontânea e aberta à comunidade pelo
+                    Vassourão em Curitiba. <strong>Com planejamento claro e bem organizado, teve ampla participação da
+                    comunidade</strong>, contando com um total de <strong>mais de 120 presenças e de 80 ciclistas
+                    diferentes</strong> ao longo do
+                    evento.
+                </p>
+            </div>
+        </div>
+
+        <div class="text-right space-y-2">
+            <h3 class="text-2xl font-bold border-b-4 border-vcc-dark inline-block">Carnaval VCC 600</h3>
+            <div class="flex flex-row-reverse items-center gap-6 p-2">
+                <Image src={carnafolia} alt="..." class="w-44 h-44 aspect-square shrink-0 object-contain"/>
+                <p class="font-body text-neutral-800 text-lg leading-relaxed space-y-4">
+                    Nos mesmos moldes do RAPHA 500, contudo no feriado do Carnaval, com a proposta de rodar <strong>600
+                    Km ao
+                    longo de 8 dias</strong>. Contou com <strong>252 presenças, 120 ciclistas diferentes e uma média de
+                    30 ciclistas por
+                    dia</strong> — Até o momento, é o evento de maior sucesso e alcance do grupo! Contou com o apoio das
+                    lojas
+                    Bike Batel e Bravo Bikes, além da escolta voluntária da Guarda Civil Municipal de Araucária em parte
+                    do trajeto em um dos dias do evento.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
