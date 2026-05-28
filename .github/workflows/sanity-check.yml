@@ -32,7 +32,7 @@ jobs:
       - name: Build website
         run: pnpm build
       - name: Lint and Format with BiomeJs
-        run: pnpx @biomejs/biome check
+        run: pnpm check
 
   test:
     timeout-minutes: 60
