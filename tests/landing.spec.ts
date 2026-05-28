@@ -20,14 +20,12 @@ test.describe("vassourão.cc landing page", () => {
 		).toBeVisible();
 	});
 
-	test("should have a section about social networks", async ({page}) => {
-		await page.goto("/")
+	test("should have a section about social networks", async ({ page }) => {
+		await page.goto("/");
 		await expect(
 			page.getByRole("heading", { name: /Nossas redes sociais/ }),
 		).toBeVisible();
-		await expect(
-			page.getByText(/@vassourao.ciclismo/)
-		).toBeVisible()
+		await expect(page.getByText(/@vassourao.ciclismo/)).toBeVisible();
 	});
 
 	test("should have a copyright at the footer", async ({ page }) => {
