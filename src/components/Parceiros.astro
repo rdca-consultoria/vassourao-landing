@@ -39,7 +39,7 @@ const parceiros: Parceiro[] = [
     }
 ]
 ---
-<section>
+<section class="md:col-span-12">
     <div class="pt-8 border-b-4 border-vcc-dark pb-4 text-right">
         <h2 class="text-3xl font-black">Parceiros e Apoiadores</h2>
         <p class="text-sm font-mono tracking-tight text-neutral-600 mt-1">Quem está apoiando esse projeto!</p>
@@ -51,13 +51,13 @@ const parceiros: Parceiro[] = [
                         href={parceiro.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="group border-b-4 border-vcc-dark pb-4 flex flex-col items-center justify-start h-full"
+                        class="group border-b-4 border-vcc-dark pb-4 flex flex-col items-center justify-start h-full min-h-50"
                 >
                     <p class="mb-3 text-center font-heading font-bold text-sm text-neutral-800">{parceiro.nome}</p>
                     <img
                             src={parceiro.logo.src}
                             alt={parceiro.nome}
-                            class="w-full max-w-50 max-h-50 object-contain object-center aspect-square transition-transform hover:scale-110"
+                            class="w-full max-w-50 h-auto object-contain object-center transition-transform hover:scale-110"
                     />
                 </a>
         ))}
