@@ -1,0 +1,67 @@
+---
+import type {ImageMetadata} from 'astro';
+import logo_batel from "../assets/parceiros/bbatel.png"
+import logo_bravo from "../assets/parceiros/bravo.png"
+import logo_exm from "../assets/parceiros/exm.png"
+import logo_power from "../assets/parceiros/power.png"
+import logo_one from "../assets/parceiros/the_one.png"
+
+interface Parceiro {
+    nome: string;
+    instagramUrl: string;
+    logo: ImageMetadata;
+}
+
+const parceiros: Parceiro[] = [
+    {
+        nome: "Power Energy",
+        instagramUrl: "https://www.instagram.com/powerwellnessfoods",
+        logo: logo_power
+    },
+    {
+        nome: "Bravo Bikes",
+        instagramUrl: "https://www.instagram.com/bravobikescwb",
+        logo: logo_bravo
+    },
+    {
+        nome: "Bike Batel",
+        instagramUrl: "https://www.instagram.com/bikebatelcuritiba",
+        logo: logo_batel
+    },
+    {
+        nome: "The One Cycling",
+        instagramUrl: "https://www.instagram.com/the_one_cycling",
+        logo: logo_one
+    },
+    {
+        nome: "EXM Cycling",
+        instagramUrl: "https://www.instagram.com/exm_cycling",
+        logo: logo_exm
+    }
+]
+---
+<section class="md:col-span-12">
+    <div class="pt-8 border-b-4 border-vcc-dark pb-4 text-right">
+        <h2 class="text-3xl font-black">Parceiros e Apoiadores</h2>
+        <p class="text-sm font-mono tracking-tight text-neutral-600 mt-1">Quem está apoiando esse projeto!</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mt-6">
+        {parceiros.map((parceiro) => (
+                <a
+                        href={parceiro.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="group border-b-4 border-vcc-dark pb-4 flex flex-col items-center justify-start h-full min-h-50"
+                >
+                    <p class="mb-3 text-center font-heading font-bold text-sm text-neutral-800">{parceiro.nome}</p>
+                    <img
+                            src={parceiro.logo.src}
+                            alt={parceiro.nome}
+                            class="w-full max-w-50 h-auto object-contain object-center transition-transform hover:scale-110"
+                    />
+                </a>
+        ))}
+    </div>
+
+</section>
