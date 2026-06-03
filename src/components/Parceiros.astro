@@ -1,0 +1,54 @@
+---
+import logo_batel from "../assets/parceiros/bbatel.png"
+import logo_bravo from "../assets/parceiros/bravo.png"
+import logo_exm from "../assets/parceiros/exm.png"
+import logo_power from "../assets/parceiros/power.png"
+import logo_one from "../assets/parceiros/the_one.png"
+
+interface Parceiro {
+    nome: string;
+    instagramUrl: string;
+    logo: any;
+}
+
+const parceiros: Parceiro[] = [
+    {
+        nome: "Power Energy",
+        instagramUrl: "https://www.instagram.com/powerwellnessfoods",
+        logo: logo_power
+    },
+    {
+        nome: "Bravo Bikes",
+        instagramUrl: "https://www.instagram.com/bravobikescwb",
+        logo: logo_bravo
+    },
+    {
+        nome: "Bike Batel",
+        instagramUrl: "https://www.instagram.com/bikebatelcuritiba",
+        logo: logo_batel
+    },
+    {
+        nome: "The One Cycling",
+        instagramUrl: "https://www.instagram.com/the_one_cycling",
+        logo: logo_one
+    },
+    {
+        nome: "EXM Cycling",
+        instagramUrl: "https://www.instagram.com/exm_cycling",
+        logo: logo_exm
+    }
+]
+---
+<section>
+    <div class="pt-8 border-b-4 border-vcc-dark pb-4 text-right">
+        <h2 class="text-3xl font-black">Parceiros e Apoiadores</h2>
+        <p class="text-sm font-mono tracking-tight text-neutral-600 mt-1">Quem está apoiando esse projeto!</p>
+    </div>
+
+    <!--
+    TODO: Gallery with a widget for each sponsor (parceiro).
+    Upon hovering slightly increase their card's size and upon clicking open their Instagram-
+    Have all images be at maximum 200px x 200px 1:1 aspect, center cropping if needed
+    -->
+
+</section>
