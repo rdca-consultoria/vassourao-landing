@@ -13,6 +13,13 @@ test.describe("vassourão.cc landing page", () => {
 		).toBeVisible();
 	});
 
+	test("should have a section about sponsors", async ({page}) => {
+		await page.goto("/");
+		await expect(
+			page.getByRole("heading", { name: /Parceiros e Apoiadores/ }),
+		).toBeVisible();
+	});
+
 	test("should have a section about its highlights", async ({ page }) => {
 		await page.goto("/");
 		await expect(
