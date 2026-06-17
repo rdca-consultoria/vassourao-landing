@@ -27,6 +27,6 @@
 		"@biomejs/biome": "2.4.16",
 		"@dotenvx/dotenvx": "^1.69.1",
 		"@playwright/test": "^1.60.0",
-		"@types/node": "^25.9.1"
+		"@types/node": "^25.9.3"
 	}
 }
