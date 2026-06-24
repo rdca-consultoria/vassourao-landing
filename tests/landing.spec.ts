@@ -35,6 +35,12 @@ test.describe("vassourão.cc landing page", () => {
 		await expect(page.getByText(/@vassourao.ciclismo/)).toBeVisible();
 	});
 
+	test("should have apple-touch-icon and theme-color meta", async ({ page }) => {
+		await page.goto("/");
+		await expect(page.locator('link[rel="apple-touch-icon"]')).toBeAttached();
+		await expect(page.locator('meta[name="theme-color"]')).toBeAttached();
+	});
+
 	test("should have favicon link tags in the document head", async ({ page }) => {
 		await page.goto("/");
 		await expect(page.locator('link[rel="icon"][href="/favicon.svg"]')).toBeAttached();
