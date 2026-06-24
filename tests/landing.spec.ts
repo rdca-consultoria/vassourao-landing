@@ -72,6 +72,14 @@ test.describe("vassourão.cc landing page", () => {
 		}
 	});
 
+	test("should have aria-hidden on decorative emoji spans", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const hiddenEmojis = page.locator('span[aria-hidden="true"]');
+		await expect(hiddenEmojis.first()).toBeAttached();
+	});
+
 	test("should have valid JSON-LD structured data", async ({ page }) => {
 		await page.goto("/");
 		const jsonLd = await page
