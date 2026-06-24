@@ -35,6 +35,12 @@ test.describe("vassourão.cc landing page", () => {
 		await expect(page.getByText(/@vassourao.ciclismo/)).toBeVisible();
 	});
 
+	test("should have favicon link tags in the document head", async ({ page }) => {
+		await page.goto("/");
+		await expect(page.locator('link[rel="icon"][href="/favicon.svg"]')).toBeAttached();
+		await expect(page.locator('link[rel="icon"][href="/favicon-32x32.png"]')).toBeAttached();
+	});
+
 	test("should have descriptive alt text on all case images", async ({ page }) => {
 		await page.goto("/");
 		const images = page.locator("section img");
