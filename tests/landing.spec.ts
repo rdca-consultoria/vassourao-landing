@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("vassourão.cc landing page", () => {
 	test("should have a title", async ({ page }) => {
 		await page.goto("/");
-		await expect(page).toHaveTitle(/Vassourão/);
+		await expect(page).toHaveTitle("Vassourão Cycling Club | Ciclismo de Estrada em Curitiba");
 	});
 
 	test("should have a section about the group", async ({ page }) => {
