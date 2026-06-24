@@ -35,6 +35,19 @@ test.describe("vassourão.cc landing page", () => {
 		await expect(page.getByText(/@vassourao.ciclismo/)).toBeVisible();
 	});
 
+	test("should have descriptive alt text on all case images", async ({ page }) => {
+		await page.goto("/");
+		const images = page.locator("section img");
+		const count = await images.count();
+		expect(count).toBeGreaterThan(0);
+		for (let i = 0; i < count; i++) {
+			const alt = await images.nth(i).getAttribute("alt");
+			expect(alt).not.toBeNull();
+			expect(alt).not.toBe("...");
+			expect(alt!.length).toBeGreaterThan(5);
+		}
+	});
+
 	test("should have valid JSON-LD structured data", async ({ page }) => {
 		await page.goto("/");
 		const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
