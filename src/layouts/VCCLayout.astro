@@ -7,7 +7,7 @@ import Head from "../components/Head.astro";
 
 <html lang="pt-BR">
 <head>
-    <title>Vassourão Cycling Club</title>
+    <title>Vassourão Cycling Club | Ciclismo de Estrada em Curitiba</title>
     <link rel="canonical" href="https://vassourao.cc"/>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width"/>
@@ -19,20 +19,48 @@ import Head from "../components/Head.astro";
     <meta name="robots" content="index, follow"/>
     <meta property="og:type" content="website"/>
     <meta property="og:url" content="https://vassourao.cc"/>
-    <meta property="og:title" content="Vassourão Cycling Club"/>
+    <meta property="og:title" content="Vassourão Cycling Club | Ciclismo de Estrada em Curitiba"/>
     <meta property="og:description"
-          content="Explore as métricas, engajamento orgânico e a força da comunidade do Vassourão Cycling Club em Curitiba. Acesse nosso site oficial."/>
-    <meta property="og:image" content="https://vassourao.cc/_astro/logo_vcc.C33G98fS_1IonKP.webp"/>
+          content="Página oficial do Vassourão Cycling Club (VCC) de ciclismo de estrada em Curitiba. Conheça a história, estatísticas, métricas do Instagram e o impacto do maior pelotão de ciclismo de estrada de Curitiba."/>
+    <meta property="og:image" content="https://vassourao.cc/og-image.png"/>
+    <meta property="og:image:width" content="500"/>
+    <meta property="og:image:height" content="500"/>
     <meta property="og:image:alt" content="Logo do Vassourão Cycling Club com o fantasma e a vassoura"/>
     <meta property="og:locale" content="pt_BR"/>
     <meta property="og:site_name" content="Vassourão Cycling Club"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:url" content="https://vassourao.cc"/>
-    <meta name="twitter:title" content="Vassourão Cycling Club"/>
+    <meta name="twitter:title" content="Vassourão Cycling Club | Ciclismo de Estrada em Curitiba"/>
     <meta name="twitter:description"
-          content="Explore as métricas, engajamento orgânico e a força da comunidade do Vassourão Cycling Club em Curitiba. Acesse nosso site oficial."/>
-    <meta name="twitter:image" content="https://vassourao.cc/_astro/logo_vcc.C33G98fS_1IonKP.webp"/>
+          content="Página oficial do Vassourão Cycling Club (VCC) de ciclismo de estrada em Curitiba. Conheça a história, estatísticas, métricas do Instagram e o impacto do maior pelotão de ciclismo de estrada de Curitiba."/>
+    <meta name="twitter:image" content="https://vassourao.cc/og-image.png"/>
+    <link rel="apple-touch-icon" href="/favicon-32x32.png"/>
+    <meta name="theme-color" content="#000000"/>
+    <link rel="icon" href="/favicon.ico" sizes="any"/>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16"/>
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32"/>
     <meta name="google-site-verification" content="HPIefrmuiWThpV5Hxirgs7FxnqvlVen6gKQlRYQUKMw" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SportsClub",
+        "name": "Vassourão Cycling Club",
+        "alternateName": "VCC",
+        "url": "https://vassourao.cc",
+        "logo": "https://vassourao.cc/og-image.png",
+        "foundingDate": "2014",
+        "sport": "Ciclismo de Estrada",
+        "description": "Grupo de ciclismo de estrada criado em 2014 com o propósito de trazer para o cenário curitibano o ciclismo nos moldes europeus, através de pelotões bem organizados e seguros.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Curitiba",
+            "addressRegion": "PR",
+            "addressCountry": "BR"
+        },
+        "sameAs": [
+            "https://www.instagram.com/vassourao.ciclismo/"
+        ]
+    })}/>
 </head>
 <body class="relative min-h-screen">
 
@@ -40,9 +68,9 @@ import Head from "../components/Head.astro";
 
 <main class="max-w-4xl mx-auto px-6 pt-36 pb-24 space-y-12">
 
-    <nav class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+    <header class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         <Head/>
-    </nav>
+    </header>
 
     <slot/>
 </main>
