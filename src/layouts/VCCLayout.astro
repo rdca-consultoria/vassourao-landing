@@ -33,6 +33,26 @@ import Head from "../components/Head.astro";
           content="Explore as métricas, engajamento orgânico e a força da comunidade do Vassourão Cycling Club em Curitiba. Acesse nosso site oficial."/>
     <meta name="twitter:image" content="https://vassourao.cc/og-image.png"/>
     <meta name="google-site-verification" content="HPIefrmuiWThpV5Hxirgs7FxnqvlVen6gKQlRYQUKMw" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SportsClub",
+        "name": "Vassourão Cycling Club",
+        "alternateName": "VCC",
+        "url": "https://vassourao.cc",
+        "logo": "https://vassourao.cc/og-image.png",
+        "foundingDate": "2014",
+        "sport": "Ciclismo de Estrada",
+        "description": "Grupo de ciclismo de estrada criado em 2014 com o propósito de trazer para o cenário curitibano o ciclismo nos moldes europeus, através de pelotões bem organizados e seguros.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Curitiba",
+            "addressRegion": "PR",
+            "addressCountry": "BR"
+        },
+        "sameAs": [
+            "https://www.instagram.com/vassourao.ciclismo/"
+        ]
+    })}/>
 </head>
 <body class="relative min-h-screen">
 

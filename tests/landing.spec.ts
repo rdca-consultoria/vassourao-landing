@@ -35,6 +35,15 @@ test.describe("vassourão.cc landing page", () => {
 		await expect(page.getByText(/@vassourao.ciclismo/)).toBeVisible();
 	});
 
+	test("should have valid JSON-LD structured data", async ({ page }) => {
+		await page.goto("/");
+		const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+		expect(jsonLd).not.toBeNull();
+		const parsed = JSON.parse(jsonLd!);
+		expect(parsed["@type"]).toBe("SportsClub");
+		expect(parsed.name).toBe("Vassourão Cycling Club");
+	});
+
 	test("should have a copyright at the footer", async ({ page }) => {
 		await page.goto("/");
 		const footerElement = page.getByTestId("copyright-footer");
