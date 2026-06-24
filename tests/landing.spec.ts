@@ -72,6 +72,14 @@ test.describe("vassourão.cc landing page", () => {
 		}
 	});
 
+	test("should have og:title matching the page title", async ({ page }) => {
+		await page.goto("/");
+		const ogTitle = await page
+			.locator('meta[property="og:title"]')
+			.getAttribute("content");
+		await expect(page).toHaveTitle(ogTitle ?? "");
+	});
+
 	test("should have aria-hidden on decorative emoji spans", async ({
 		page,
 	}) => {
