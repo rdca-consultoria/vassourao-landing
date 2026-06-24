@@ -24,7 +24,7 @@ jobs:
       - name: Restore packages
         run: pnpm install --frozen-lockfile
       # scans the repo
-      - uses: SonarSource/sonarqube-scan-action@v6
+      - uses: SonarSource/sonarqube-scan-action@v8
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
