@@ -72,6 +72,23 @@ test.describe("vassourão.cc landing page", () => {
 		}
 	});
 
+	test("should have consistent description across meta, og, and twitter tags", async ({
+		page,
+	}) => {
+		await page.goto("/");
+		const metaDesc = await page
+			.locator('meta[name="description"]')
+			.getAttribute("content");
+		const ogDesc = await page
+			.locator('meta[property="og:description"]')
+			.getAttribute("content");
+		const twitterDesc = await page
+			.locator('meta[name="twitter:description"]')
+			.getAttribute("content");
+		expect(ogDesc).toBe(metaDesc);
+		expect(twitterDesc).toBe(metaDesc);
+	});
+
 	test("should have og:title matching the page title", async ({ page }) => {
 		await page.goto("/");
 		const ogTitle = await page
