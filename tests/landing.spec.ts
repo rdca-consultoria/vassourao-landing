@@ -3,7 +3,9 @@ import { expect, test } from "@playwright/test";
 test.describe("vassourão.cc landing page", () => {
 	test("should have a title", async ({ page }) => {
 		await page.goto("/");
-		await expect(page).toHaveTitle("Vassourão Cycling Club | Ciclismo de Estrada em Curitiba");
+		await expect(page).toHaveTitle(
+			"Vassourão Cycling Club | Ciclismo de Estrada em Curitiba",
+		);
 	});
 
 	test("should have a section about the group", async ({ page }) => {
@@ -35,19 +37,29 @@ test.describe("vassourão.cc landing page", () => {
 		await expect(page.getByText(/@vassourao.ciclismo/)).toBeVisible();
 	});
 
-	test("should have apple-touch-icon and theme-color meta", async ({ page }) => {
+	test("should have apple-touch-icon and theme-color meta", async ({
+		page,
+	}) => {
 		await page.goto("/");
 		await expect(page.locator('link[rel="apple-touch-icon"]')).toBeAttached();
 		await expect(page.locator('meta[name="theme-color"]')).toBeAttached();
 	});
 
-	test("should have favicon link tags in the document head", async ({ page }) => {
+	test("should have favicon link tags in the document head", async ({
+		page,
+	}) => {
 		await page.goto("/");
-		await expect(page.locator('link[rel="icon"][href="/favicon.svg"]')).toBeAttached();
-		await expect(page.locator('link[rel="icon"][href="/favicon-32x32.png"]')).toBeAttached();
+		await expect(
+			page.locator('link[rel="icon"][href="/favicon.svg"]'),
+		).toBeAttached();
+		await expect(
+			page.locator('link[rel="icon"][href="/favicon-32x32.png"]'),
+		).toBeAttached();
 	});
 
-	test("should have descriptive alt text on all case images", async ({ page }) => {
+	test("should have descriptive alt text on all case images", async ({
+		page,
+	}) => {
 		await page.goto("/");
 		const images = page.locator("section img");
 		const count = await images.count();
@@ -56,15 +68,17 @@ test.describe("vassourão.cc landing page", () => {
 			const alt = await images.nth(i).getAttribute("alt");
 			expect(alt).not.toBeNull();
 			expect(alt).not.toBe("...");
-			expect(alt!.length).toBeGreaterThan(5);
+			expect(alt?.length).toBeGreaterThan(5);
 		}
 	});
 
 	test("should have valid JSON-LD structured data", async ({ page }) => {
 		await page.goto("/");
-		const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+		const jsonLd = await page
+			.locator('script[type="application/ld+json"]')
+			.textContent();
 		expect(jsonLd).not.toBeNull();
-		const parsed = JSON.parse(jsonLd!);
+		const parsed = JSON.parse(jsonLd ?? "");
 		expect(parsed["@type"]).toBe("SportsClub");
 		expect(parsed.name).toBe("Vassourão Cycling Club");
 	});
