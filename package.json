@@ -24,7 +24,7 @@
 	},
 	"packageManager": "pnpm@11.4.0",
 	"devDependencies": {
-		"@biomejs/biome": "2.4.16",
+		"@biomejs/biome": "2.5.2",
 		"@dotenvx/dotenvx": "^1.75.1",
 		"@playwright/test": "^1.61.1",
 		"@types/node": "^25.9.4"
