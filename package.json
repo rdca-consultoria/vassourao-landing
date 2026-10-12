@@ -12,6 +12,7 @@
 		"astro": "astro",
 		"check": "biome check",
 		"check:fix": "biome check --write",
+		"test:setup": "playwright install",
 		"test:e2e": "playwright test"
 	},
 	"dependencies": {
