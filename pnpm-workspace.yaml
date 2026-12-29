@@ -1,9 +1,12 @@
+# esbuild and workerd are not in the lockfile: wrangler-action installs Wrangler
+# at deploy time and needs their build scripts.
 allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
-minimumReleaseAgeExclude:
-  - '@astrojs/internal-helpers@0.10.0'
-  - '@astrojs/markdown-remark@7.2.0'
-  - astro@6.4.2
-  - esbuild@0.28.1
+
+# svgo 4.1.0 (via astro) still pins versions with open advisories in css-what and
+# domutils. Drop these once svgo moves to css-select 7.
+overrides:
+  "svgo>css-select": ^7.0.0
+  "svgo>css-what": ^8.1.0
