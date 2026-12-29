@@ -3,6 +3,19 @@ on:
   push:
     branches:
       - main
+    # Changes to only these files leave the built site as it is, so they do not deploy.
+    paths-ignore:
+      - "*.md"
+      - "tests/**"
+      - ".run/**"
+      - ".env.sample"
+      - ".gitignore"
+      - "biome.json"
+      - "playwright.config.ts"
+      - "sonar-project.properties"
+      - ".github/dependabot.yml"
+      - ".github/workflows/ping-prod.yml"
+      - ".github/workflows/sanity-check.yml"
 
 permissions:
   contents: read
