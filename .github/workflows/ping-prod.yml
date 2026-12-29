@@ -1,8 +1,8 @@
 name: Ping Production Environment
 on:
   schedule:
-    - cron: '0 0 * * *' # Run daily at midnight
-      timezone: 'America/Sao_Paulo'
+    - cron: "0 0 * * *" # Run daily at midnight
+      timezone: "America/Sao_Paulo"
   workflow_dispatch:
 
 jobs:
@@ -16,6 +16,7 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
+          node-version-file: .nvmrc
           cache: pnpm
       - name: Restore packages
         run: pnpm install --frozen-lockfile
