@@ -1,48 +1,70 @@
-# Astro Starter Kit: Basics
+# Vassourão Cycling Club landing page
+
+This repository contains the landing page of the Vassourão Cycling Club, a road cycling club in Curitiba, Brazil.
+The site is live at <https://vassourao.cc>. The text on the site is in Portuguese.
+
+The site uses [Astro](https://docs.astro.build) and [Tailwind CSS](https://tailwindcss.com/docs).
+
+## Local setup
+
+You need:
+
+- The Node.js version in [`.nvmrc`](.nvmrc)
+- [pnpm](https://pnpm.io/installation)
+
+1. Install the dependencies:
+
+   ```sh
+   pnpm install
+   ```
+
+2. Start the development server:
+
+   ```sh
+   pnpm dev
+   ```
+
+3. Open <http://localhost:4321>.
+
+## Checks and tests
+
+Before you commit, run these commands. Both must pass.
 
 ```sh
-pnpm create astro@latest -- --template basics
+pnpm check
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+pnpm test:e2e
 ```
 
-To learn more about the folder structure of an Astro project, refer
-to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+`pnpm check` examines the code style and format. To correct problems automatically, run `pnpm check:fix`.
 
-## 🧞 Commands
+`pnpm test:e2e` runs the [Playwright](https://playwright.dev) tests. Before the first run, install the test browsers:
 
-All commands are run from the root of the project, from a terminal:
+```sh
+pnpm test:setup
+```
 
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+## Environment variables
 
-## 👀 Want to learn more?
+You do not need environment variables for local development.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into
-our [Discord server](https://astro.build/chat).
+To set a variable on your computer, copy `.env.sample` to `.env`. Then remove the lines that you do not need. Do not commit `.env`.
+
+| Variable                | Use                                                                                                    |
+| :---------------------- | :----------------------------------------------------------------------------------------------------- |
+| `BASE_URL`              | The address of the site that the tests examine. If you do not set it, the tests use your local server. |
+| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account for deployment.                                                                 |
+| `CLOUDFLARE_API_TOKEN`  | A token that can edit Cloudflare Pages.                                                                |
+
+The deployment reads the two Cloudflare values from GitHub secrets, not from `.env`.
+
+## Deployment
+
+A push to `main` publishes the site to Cloudflare Pages.
+A push does not publish the site if all changed files are in the `paths-ignore` list of [`deploy.yml`](.github/workflows/deploy.yml).
+
+Each pull request to `main` runs a dependency audit, a build, `pnpm check` and the Playwright tests.
+
+Each night, a [scheduled job](.github/workflows/ping-prod.yml) runs the Playwright tests against <https://vassourao.cc>.
