@@ -11,9 +11,6 @@
 			"!!**/dist",
 			"!apm.yml",
 			"!apm.lock.yaml",
-			"!.claude",
-			"!.github/hooks",
-			"!.github/instructions",
 			"!.apm/instructions"
 		]
 	},
