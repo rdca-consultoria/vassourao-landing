@@ -7,6 +7,7 @@ Run `pnpm check`, then `pnpm test:e2e`. Both must pass.
 ## Environment
 
 - Use the Node version in `.nvmrc`.
+- Edit agent hooks and rules in `.apm/`, then run `apm install` and commit what it generates. The `attribution` key in `.claude/settings.json` is maintained by hand.
 
 ## Deploys and CI
 

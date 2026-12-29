@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "sessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ".github/hooks/scripts/vassourao-landing/scripts/use-nvmrc.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "version": 1
+}

@@ -1,0 +1,60 @@
+lockfile_version: '1'
+dependencies: []
+deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/hooks/vassourao-landing/scripts/use-nvmrc.sh
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a42e789dbf7d9d50960b963c8fef6bc6219657dceccf36fde0d6c644e7143891
+- kind: project-relative
+  target: claude
+  value: .claude/rules/commits.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1eb7ff441cf6b3bfdb5188a89eb368e3a5e44636fad180a6465d950981c65f72
+- kind: project-relative
+  target: copilot
+  value: .github/hooks/scripts/vassourao-landing/scripts/use-nvmrc.sh
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:a42e789dbf7d9d50960b963c8fef6bc6219657dceccf36fde0d6c644e7143891
+- kind: project-relative
+  target: copilot
+  value: .github/hooks/vassourao-landing-node-version.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1cb60ea8bf5825f1a2dc5a02d93e8747ca640b15332b9e28b5af95969994ff3c
+- kind: project-relative
+  target: copilot
+  value: .github/instructions/commits.instructions.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:870c33292031d398f9547fb8cfb6ea81daed351c826da306d756e682f3683deb
+local_deployed_files:
+- .claude/hooks/vassourao-landing/scripts/use-nvmrc.sh
+- .claude/rules/commits.md
+- .github/hooks/scripts/vassourao-landing/scripts/use-nvmrc.sh
+- .github/hooks/vassourao-landing-node-version.json
+- .github/instructions/commits.instructions.md
+local_deployed_file_hashes:
+  .claude/hooks/vassourao-landing/scripts/use-nvmrc.sh: sha256:a42e789dbf7d9d50960b963c8fef6bc6219657dceccf36fde0d6c644e7143891
+  .claude/rules/commits.md: sha256:1eb7ff441cf6b3bfdb5188a89eb368e3a5e44636fad180a6465d950981c65f72
+  .github/hooks/scripts/vassourao-landing/scripts/use-nvmrc.sh: sha256:a42e789dbf7d9d50960b963c8fef6bc6219657dceccf36fde0d6c644e7143891
+  .github/hooks/vassourao-landing-node-version.json: sha256:1cb60ea8bf5825f1a2dc5a02d93e8747ca640b15332b9e28b5af95969994ff3c
+  .github/instructions/commits.instructions.md: sha256:870c33292031d398f9547fb8cfb6ea81daed351c826da306d756e682f3683deb

@@ -6,7 +6,16 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"includes": ["**", "!!**/dist"]
+		"includes": [
+			"**",
+			"!!**/dist",
+			"!apm.yml",
+			"!apm.lock.yaml",
+			"!.claude",
+			"!.github/hooks",
+			"!.github/instructions",
+			"!.apm/instructions"
+		]
 	},
 	"formatter": {
 		"enabled": true,

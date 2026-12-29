@@ -9,6 +9,28 @@ on:
       - synchronize
 
 jobs:
+  # A pull request that only changes Markdown outside src/ and public/ cannot
+  # change the site or the tests, so it skips the build and the browser tests.
+  # Lint still runs, because Biome checks Markdown too.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The merge commit and its first parent, the base branch.
+          fetch-depth: 2
+      - name: Look for non-documentation changes
+        id: diff
+        run: |
+          files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+          if grep -qvE '\.md$' <<<"$files" || grep -qE '^(src|public)/' <<<"$files"; then
+            echo "code=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "code=false" >>"$GITHUB_OUTPUT"
+          fi
+
   audit-dependencies:
     runs-on: ubuntu-latest
     steps:
@@ -21,6 +43,7 @@ jobs:
         run: pnpm audit -P --audit-level high
 
   build-and-lint:
+    needs: changes
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -32,11 +55,14 @@ jobs:
       - name: Restore packages
         run: pnpm install --frozen-lockfile
       - name: Build website
+        if: needs.changes.outputs.code == 'true'
         run: pnpm build
       - name: Lint and Format with BiomeJs
         run: pnpm check
 
   test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
@@ -54,6 +80,6 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('**/pnpm-lock.yaml') }}
       - name: Install Playwright Browsers
-        run: pnpm exec playwright install --with-deps
+        run: pnpm exec playwright install --with-deps chromium webkit
       - name: Run Playwright tests
         run: pnpm exec playwright test

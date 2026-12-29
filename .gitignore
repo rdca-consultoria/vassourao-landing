@@ -32,3 +32,6 @@ pnpm-debug.log*
 
 # Junie
 .junie
+
+# APM dependencies
+apm_modules/

@@ -12,7 +12,6 @@ on:
       - ".gitignore"
       - "biome.json"
       - "playwright.config.ts"
-      - "sonar-project.properties"
       - ".github/dependabot.yml"
       - ".github/workflows/ping-prod.yml"
       - ".github/workflows/sanity-check.yml"
