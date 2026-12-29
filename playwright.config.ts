@@ -57,6 +57,9 @@ export default defineConfig({
 		? {
 				command: "pnpm dev",
 				timeout: 120 * 1000,
+				/* Astro moves the dev server to the background when an AI agent runs it,
+				   which Playwright reports as an early exit. This keeps it in the foreground. */
+				env: { ASTRO_DEV_BACKGROUND: "1" },
 				url: envSettings.baseUrl,
 				reuseExistingServer: !envSettings.isCI,
 			}
