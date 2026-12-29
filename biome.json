@@ -11,6 +11,7 @@
 			"!!**/dist",
 			"!apm.yml",
 			"!apm.lock.yaml",
+			"!AGENTS.md",
 			"!.apm/instructions"
 		]
 	},
