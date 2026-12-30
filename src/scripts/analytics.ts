@@ -79,7 +79,8 @@ function loadPostHog() {
 export function startAnalytics() {
 	// A refusal in one tab also stops PostHog in the other open tabs.
 	window.addEventListener("storage", (event) => {
-		if (event.key === CONSENT_KEY && event.newValue === "denied") denyConsent();
+		if (event.key === CONSENT_KEY && event.newValue === "denied")
+			void denyConsent();
 	});
 	if (getConsent() === "granted") {
 		loadPostHog();
