@@ -76,6 +76,18 @@ To set a variable on your computer, copy `.env.sample` to `.env`. Then remove th
 
 The deployment reads the two Cloudflare values from GitHub secrets, not from `.env`.
 
+## Analytics and privacy
+
+The site uses [PostHog](https://posthog.com/docs) to measure how visitors use it. PostHog loads only if all these conditions are true:
+
+- The visitor accepted the privacy banner.
+- The build has `PUBLIC_POSTHOG_KEY` and `PUBLIC_POSTHOG_HOST`. Only the build step in [`deploy.yml`](.github/workflows/deploy.yml) sets them.
+- The page is open at `vassourao.cc`.
+
+Thus the development server, local builds and `pages.dev` addresses do not send data to PostHog. The tests intercept all requests to PostHog.
+
+[`src/scripts/analytics.ts`](src/scripts/analytics.ts) contains these rules and the PostHog settings. If you change what it collects, also change the [privacy notice](src/pages/privacidade.astro). To ask all visitors for consent again, change the version in `CONSENT_KEY`.
+
 ## Deployment
 
 A push to `main` publishes the site to Cloudflare Pages.

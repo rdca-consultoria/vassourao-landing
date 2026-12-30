@@ -1,27 +1,41 @@
 ---
 /** biome-ignore-all lint/correctness/noUnusedImports: wrong feedback due to experimental support */
 import "../styles/global.css";
+import ConsentBanner from "../components/ConsentBanner.astro";
 import Footer from "../components/Footer.astro";
 import Head from "../components/Head.astro";
+
+interface Props {
+	title?: string;
+	description?: string;
+	path?: string;
+}
+
+const {
+	title = "Vassourão Cycling Club | Ciclismo de Estrada em Curitiba",
+	description = "Página oficial do Vassourão Cycling Club (VCC) de ciclismo de estrada em Curitiba. Conheça a história, estatísticas, métricas do Instagram e o impacto do maior pelotão de ciclismo de estrada de Curitiba.",
+	path = "",
+} = Astro.props;
+const url = `https://vassourao.cc${path}`;
 ---
 
 <html lang="pt-BR">
 <head>
-    <title>Vassourão Cycling Club | Ciclismo de Estrada em Curitiba</title>
-    <link rel="canonical" href="https://vassourao.cc"/>
+    <title>{title}</title>
+    <link rel="canonical" href={url}/>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width"/>
     <meta name="description"
-          content="Página oficial do Vassourão Cycling Club (VCC) de ciclismo de estrada em Curitiba. Conheça a história, estatísticas, métricas do Instagram e o impacto do maior pelotão de ciclismo de estrada de Curitiba."/>
+          content={description}/>
     <meta name="keywords"
           content="Vassourão Cycling Club, VCC, ciclismo de estrada Curitiba, pelotão de ciclismo, ciclismo Curitiba"/>
     <meta name="author" content="Vassourão Cycling Club"/>
     <meta name="robots" content="index, follow"/>
     <meta property="og:type" content="website"/>
-    <meta property="og:url" content="https://vassourao.cc"/>
-    <meta property="og:title" content="Vassourão Cycling Club | Ciclismo de Estrada em Curitiba"/>
+    <meta property="og:url" content={url}/>
+    <meta property="og:title" content={title}/>
     <meta property="og:description"
-          content="Página oficial do Vassourão Cycling Club (VCC) de ciclismo de estrada em Curitiba. Conheça a história, estatísticas, métricas do Instagram e o impacto do maior pelotão de ciclismo de estrada de Curitiba."/>
+          content={description}/>
     <meta property="og:image" content="https://vassourao.cc/og-image.png"/>
     <meta property="og:image:width" content="500"/>
     <meta property="og:image:height" content="500"/>
@@ -29,10 +43,10 @@ import Head from "../components/Head.astro";
     <meta property="og:locale" content="pt_BR"/>
     <meta property="og:site_name" content="Vassourão Cycling Club"/>
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:url" content="https://vassourao.cc"/>
-    <meta name="twitter:title" content="Vassourão Cycling Club | Ciclismo de Estrada em Curitiba"/>
+    <meta name="twitter:url" content={url}/>
+    <meta name="twitter:title" content={title}/>
     <meta name="twitter:description"
-          content="Página oficial do Vassourão Cycling Club (VCC) de ciclismo de estrada em Curitiba. Conheça a história, estatísticas, métricas do Instagram e o impacto do maior pelotão de ciclismo de estrada de Curitiba."/>
+          content={description}/>
     <meta name="twitter:image" content="https://vassourao.cc/og-image.png"/>
     <link rel="apple-touch-icon" href="/favicon-32x32.png"/>
     <meta name="theme-color" content="#000000"/>
@@ -75,5 +89,6 @@ import Head from "../components/Head.astro";
     <slot/>
 </main>
 <Footer/>
+<ConsentBanner/>
 </body>
 </html>

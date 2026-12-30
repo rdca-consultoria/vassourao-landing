@@ -1,0 +1,71 @@
+---
+const buttonClass =
+	"flex-1 sm:flex-none cursor-pointer border-2 border-vcc-dark bg-white px-6 py-3 font-heading text-sm font-bold uppercase tracking-tight text-vcc-dark hover:bg-vcc-dark hover:text-white focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-cyan-600";
+---
+<section
+    id="consent-banner"
+    aria-labelledby="consent-title"
+    tabindex="-1"
+    hidden
+    class="fixed inset-x-0 bottom-0 z-50 max-h-dvh overflow-y-auto border-t-4 border-vcc-dark bg-white shadow-xl outline-none"
+>
+    <div class="mx-auto flex max-w-4xl flex-col gap-4 px-6 py-5 md:flex-row md:items-center md:gap-8">
+        <div class="space-y-1">
+            <h2 id="consent-title" class="text-lg">Sua privacidade</h2>
+            <p class="text-sm leading-relaxed">
+                Podemos usar o PostHog para medir como o site é usado e melhorá-lo?
+                A medição só começa se você aceitar, e o site funciona igual se você recusar.{" "}
+                <a class="text-sky-900 underline" href="/privacidade/">Aviso de privacidade</a>
+            </p>
+        </div>
+        <div class="flex shrink-0 gap-3">
+            <button type="button" data-consent="denied" class={buttonClass}>Recusar</button>
+            <button type="button" data-consent="granted" class={buttonClass}>Aceitar</button>
+        </div>
+    </div>
+</section>
+
+<script>
+    import {
+        denyConsent,
+        getConsent,
+        grantConsent,
+        startAnalytics,
+    } from "../scripts/analytics";
+
+    const banner = document.getElementById("consent-banner");
+    let opener: HTMLElement | null = null;
+
+    function closeBanner() {
+        if (banner) banner.hidden = true;
+        opener?.focus();
+        opener = null;
+    }
+
+    banner
+        ?.querySelector('[data-consent="granted"]')
+        ?.addEventListener("click", () => {
+            closeBanner();
+            grantConsent();
+        });
+    banner
+        ?.querySelector('[data-consent="denied"]')
+        ?.addEventListener("click", () => {
+            closeBanner();
+            denyConsent();
+        });
+
+    for (const button of document.querySelectorAll<HTMLElement>(
+        "[data-open-consent]",
+    )) {
+        button.addEventListener("click", () => {
+            if (!banner) return;
+            opener = button;
+            banner.hidden = false;
+            banner.focus();
+        });
+    }
+
+    startAnalytics();
+    if (banner && getConsent() === null) banner.hidden = false;
+</script>
