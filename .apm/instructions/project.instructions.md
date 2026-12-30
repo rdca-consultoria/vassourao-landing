@@ -46,7 +46,7 @@ devcontainer exec --workspace-folder . pnpm test:e2e
 
 ## SonarQube
 
-`.github/workflows/sonar.yml` scans `main` and each pull request that is not a draft or from a fork. The results are on [SonarQube Cloud](https://sonarcloud.io/project/overview?id=rdca-consultoria_vassourao-landing).
+`.github/workflows/sonar.yml` scans `main` and each pull request that is not a draft, from a fork or from Dependabot. The results are on [SonarQube Cloud](https://sonarcloud.io/project/overview?id=rdca-consultoria_vassourao-landing).
 
 - After you push to a pull request, read what Sonar reports on the changed code. Issues are public: `https://sonarcloud.io/api/issues/search?componentKeys=rdca-consultoria_vassourao-landing&resolved=false&pullRequest=<number>`. Hotspots: `https://sonarcloud.io/api/hotspots/search?projectKey=rdca-consultoria_vassourao-landing&pullRequest=<number>`.
 - Fix the problems that your change adds. Do not fix older ones in the same pull request. If a report is wrong, tell the user instead of suppressing it.

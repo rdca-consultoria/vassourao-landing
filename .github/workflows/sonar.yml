@@ -23,9 +23,11 @@ concurrency:
 jobs:
   scan:
     # GitHub gives pull requests from forks no OIDC token, so they cannot be scanned.
+    # Dependabot only updates dependencies, so its pull requests are left out.
     if: >-
       github.event_name == 'push' ||
       (!github.event.pull_request.draft &&
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
