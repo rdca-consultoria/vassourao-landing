@@ -7,7 +7,14 @@ applyTo: "**"
 
 ## Before committing
 
-Run `pnpm check`, then `pnpm test:e2e`. Both must pass. If the machine lacks Node, pnpm or the Playwright browsers, run them in the dev container.
+Run `pnpm check`, then `pnpm test:e2e`. Both must pass.
+
+You can skip `pnpm test:e2e` only if every changed file is one of these, because they cannot change the site or the tests:
+
+- Markdown outside `src/` and `public/`
+- `.apm/`, `apm.yml` and `apm.lock.yaml`
+
+If the machine lacks Node, pnpm or the Playwright browsers, run them in the dev container.
 
 ## Environment
 

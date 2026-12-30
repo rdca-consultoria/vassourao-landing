@@ -63,6 +63,8 @@ pnpm check
 pnpm test:e2e
 ```
 
+If you changed only Markdown outside `src/` and `public/`, or the agent setup (`.apm/`, `apm.yml` and `apm.lock.yaml`), you can skip `pnpm test:e2e`.
+
 `pnpm check` examines the code style and format. To correct problems automatically, run `pnpm check:fix`.
 
 `pnpm test:e2e` runs the [Playwright](https://playwright.dev) tests. Before the first run, install the test browsers:
