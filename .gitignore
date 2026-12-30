@@ -31,6 +31,10 @@ pnpm-debug.log*
 /playwright/.cache/
 /playwright/.auth/
 
+# Coverage
+/coverage/
+/.nyc_output/
+
 # Junie
 .junie
 

@@ -13,7 +13,8 @@
 		"check": "biome check",
 		"check:fix": "biome check --write",
 		"test:setup": "playwright install",
-		"test:e2e": "playwright test"
+		"test:e2e": "playwright test",
+		"test:coverage": "rm -rf .nyc_output coverage && COVERAGE=1 playwright test --project=chromium && nyc report --exclude '**/*.astro*' --reporter=lcovonly --reporter=text"
 	},
 	"dependencies": {
 		"@astrojs/sitemap": "^3.7.8",
@@ -29,6 +30,8 @@
 		"@biomejs/biome": "2.6.12",
 		"@dotenvx/dotenvx": "^2.38.2",
 		"@playwright/test": "^1.66.1",
-		"@types/node": "^26.6.12"
+		"@types/node": "^26.6.12",
+		"nyc": "^18.0.0",
+		"vite-plugin-istanbul": "^9.0.1"
 	}
 }

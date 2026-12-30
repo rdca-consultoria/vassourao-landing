@@ -19,6 +19,8 @@ on:
       - ".github/dependabot.yml"
       - ".github/workflows/ping-prod.yml"
       - ".github/workflows/sanity-check.yml"
+      - ".github/workflows/sonar.yml"
+      - "sonar-project.properties"
 
 permissions:
   contents: read

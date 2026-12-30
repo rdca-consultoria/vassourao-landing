@@ -1,0 +1,56 @@
+name: SonarQube
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+
+permissions: {}
+
+concurrency:
+  group: sonar-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# This workflow only reports. The deploy does not wait for it, and it is not a required check.
+# The scan step does not wait for the quality gate, so it fails only if the scan itself fails.
+jobs:
+  scan:
+    # GitHub gives pull requests from forks no OIDC token, so they cannot be scanned.
+    if: >-
+      github.event_name == 'push' ||
+      (!github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      # Lets the job exchange its GitHub identity for a short-lived SonarQube Cloud token.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Sonar needs the full history to find new code.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Restore packages
+        run: pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+      - name: Measure test coverage
+        run: pnpm test:coverage
+      # Keep this directly before the scan, because the token expires.
+      - name: Get a SonarQube Cloud token
+        uses: SonarSource/sonarqube-auth-action@v1
+      - name: Scan
+        uses: SonarSource/sonarqube-scan-action@v9

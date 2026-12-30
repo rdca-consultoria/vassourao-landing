@@ -71,6 +71,8 @@ pnpm test:e2e
 pnpm test:setup
 ```
 
+`pnpm test:coverage` runs the tests in Chromium only, and measures which lines of `src/**/*.ts` they run. The report is in `coverage/`.
+
 ## Environment variables
 
 You do not need environment variables for local development.
@@ -103,5 +105,7 @@ A push to `main` publishes the site to Cloudflare Pages.
 A push does not publish the site if all changed files are in the `paths-ignore` list of [`deploy.yml`](.github/workflows/deploy.yml).
 
 Each pull request to `main` runs a dependency audit, a build, `pnpm check` and the Playwright tests.
+
+A [separate workflow](.github/workflows/sonar.yml) sends the code and its test coverage to [SonarQube Cloud](https://sonarcloud.io/project/overview?id=rdca-consultoria_vassourao-landing), for each push to `main` and each pull request that is not a draft or from a fork. Its results do not block a merge or a deployment. SonarQube has no full support for Astro: it does not examine the code between the `---` lines of `.astro` files, and shows no coverage for these files.
 
 Each night, a [scheduled job](.github/workflows/ping-prod.yml) runs the Playwright tests against <https://vassourao.cc>.

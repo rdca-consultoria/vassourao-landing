@@ -6,6 +6,7 @@ import {
 	PRODUCTION_URL,
 	serveProductionBuild,
 } from "./analytics";
+import { saveCoverage, startCoverage } from "./coverage";
 
 const banner = (page: Page) =>
 	page.getByRole("region", { name: "Sua privacidade" });
@@ -27,11 +28,13 @@ let postHog: Awaited<ReturnType<typeof interceptPostHog>>;
 
 test.beforeEach(async ({ context }) => {
 	postHog = await interceptPostHog(context);
+	await startCoverage(context);
 });
 
 // Requests can still be in progress when a test ends. Close the page first, so that
 // nothing reaches PostHog after the interception stops.
 test.afterEach(async ({ page, context }) => {
+	await saveCoverage(page);
 	await page.close();
 	await context.unrouteAll({ behavior: "ignoreErrors" });
 });
