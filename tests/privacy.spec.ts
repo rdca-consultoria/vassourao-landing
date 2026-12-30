@@ -45,11 +45,9 @@ test.describe("privacy banner", () => {
 		await page.goto(PRODUCTION_URL);
 		await expect(accept(page)).toBeVisible();
 		await expect(refuse(page)).toBeVisible();
-		await banner(page)
-			.getByRole("link", { name: "Aviso de privacidade" })
-			.click();
+		await banner(page).getByRole("link", { name: "Saiba mais" }).click();
 		await expect(
-			page.getByRole("heading", { name: "Aviso de Privacidade" }),
+			page.getByRole("heading", { name: "Privacidade", exact: true }),
 		).toBeVisible();
 	});
 
