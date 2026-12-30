@@ -51,9 +51,7 @@ devcontainer exec --workspace-folder . pnpm test:e2e
 - After you push to a pull request, read what Sonar reports on the changed code. Issues are public: `https://sonarcloud.io/api/issues/search?componentKeys=rdca-consultoria_vassourao-landing&resolved=false&pullRequest=<number>`. Hotspots: `https://sonarcloud.io/api/hotspots/search?projectKey=rdca-consultoria_vassourao-landing&pullRequest=<number>`.
 - Fix the problems that your change adds. Do not fix older ones in the same pull request. If a report is wrong, tell the user instead of suppressing it.
 - The quality gate is advice: it must not block a merge or a deploy. If the workflow itself fails, the scan is broken, so tell the user.
-- Sonar does not examine the code between the `---` lines of `.astro` files, and reports no coverage for `.astro` files. A clean report says nothing about them.
-- `pnpm test:coverage` measures the coverage of `src/**/*.ts` in the browser. In a new spec file that runs these scripts, call `startCoverage` and `saveCoverage` as `tests/privacy.spec.ts` does.
-- Never set `COVERAGE` in the deploy. It adds counters to the site's scripts and publishes source maps.
+- Sonar does not examine the code between the `---` lines of `.astro` files, so a clean report says nothing about it. The project does not measure test coverage.
 
 ## Analytics and privacy
 

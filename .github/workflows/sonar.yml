@@ -45,12 +45,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
+      # Sonar reads the types of the packages to examine TypeScript.
       - name: Restore packages
         run: pnpm install --frozen-lockfile
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps --only-shell chromium
-      - name: Measure test coverage
-        run: pnpm test:coverage
       # Keep this directly before the scan, because the token expires.
       - name: Get a SonarQube Cloud token
         uses: SonarSource/sonarqube-auth-action@v1
