@@ -1,0 +1,55 @@
+name: SonarQube
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+
+permissions: {}
+
+concurrency:
+  group: sonar-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# This workflow only reports. The deploy does not wait for it, and it is not a required check.
+# The scan step does not wait for the quality gate, so it fails only if the scan itself fails.
+jobs:
+  scan:
+    # GitHub gives pull requests from forks no OIDC token, so they cannot be scanned.
+    # Dependabot only updates dependencies, so its pull requests are left out.
+    if: >-
+      github.event_name == 'push' ||
+      (!github.event.pull_request.draft &&
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      # Lets the job exchange its GitHub identity for a short-lived SonarQube Cloud token.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Sonar needs the full history to find new code.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      # Sonar reads the types of the packages to examine TypeScript.
+      - name: Restore packages
+        run: pnpm install --frozen-lockfile
+      # Keep this directly before the scan, because the token expires.
+      - name: Get a SonarQube Cloud token
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+      - name: Scan
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0

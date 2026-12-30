@@ -44,6 +44,15 @@ devcontainer exec --workspace-folder . pnpm test:e2e
 - CI fails on high or critical advisories in production dependencies (`pnpm audit -P --audit-level high`).
 - Keep `esbuild` and `workerd` in `allowBuilds` in `pnpm-workspace.yaml`. They are not in the lockfile, but the deploy installs Wrangler, which needs them.
 
+## SonarQube
+
+`.github/workflows/sonar.yml` scans `main` and each pull request that is not a draft, from a fork or from Dependabot. The results are on [SonarQube Cloud](https://sonarcloud.io/project/overview?id=rdca-consultoria_vassourao-landing).
+
+- Before a pull request is merged, wait for the scan of its latest commit and read what Sonar reports. Issues are public: `https://sonarcloud.io/api/issues/search?componentKeys=rdca-consultoria_vassourao-landing&resolved=false&pullRequest=<number>`. Hotspots: `https://sonarcloud.io/api/hotspots/search?projectKey=rdca-consultoria_vassourao-landing&pullRequest=<number>`.
+- Fix the problems that your change adds before the merge. Do not fix older ones in the same pull request. If a report is wrong, tell the user instead of suppressing it.
+- The quality gate is advice: it must not block a merge or a deploy. If the workflow itself fails, the scan is broken, so tell the user.
+- Sonar does not examine the code between the `---` lines of `.astro` files, so a clean report says nothing about it. The project does not measure test coverage.
+
 ## Analytics and privacy
 
 - Set the PostHog key only in `deploy.yml`, never in `.env` or another workflow. Only production may send events.
