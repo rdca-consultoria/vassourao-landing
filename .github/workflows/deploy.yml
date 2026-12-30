@@ -8,6 +8,7 @@ on:
       - "*.md"
       - "tests/**"
       - ".run/**"
+      - ".devcontainer/**"
       - ".apm/**"
       - "apm.yml"
       - "apm.lock.yaml"

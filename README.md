@@ -26,6 +26,15 @@ You need:
 
 3. Open <http://localhost:4321>.
 
+### Dev container
+
+As an alternative, use the [dev container](https://containers.dev) in [`.devcontainer/`](.devcontainer). It has Node.js, pnpm and the test browsers. With Docker and the [Dev Container CLI](https://github.com/devcontainers/cli):
+
+```sh
+devcontainer up --workspace-folder .
+devcontainer exec --workspace-folder . pnpm test:e2e
+```
+
 ## Agent setup
 
 [APM](https://microsoft.github.io/apm/) generates the configuration for AI coding agents from [`.apm/`](.apm) and [`apm.yml`](apm.yml). The files in `.claude/` and in Copilot's folders under `.github/` are not in git.
