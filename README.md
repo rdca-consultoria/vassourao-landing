@@ -26,6 +26,22 @@ You need:
 
 3. Open <http://localhost:4321>.
 
+## Agent setup
+
+[APM](https://microsoft.github.io/apm/) generates the configuration for AI coding agents from [`.apm/`](.apm) and [`apm.yml`](apm.yml). The files in `.claude/` and in Copilot's folders under `.github/` are not in git.
+
+After you clone the repository, generate the files:
+
+```sh
+apm install
+```
+
+[`AGENTS.md`](AGENTS.md) is generated too, and is in git. After you edit `.apm/instructions/`, regenerate it:
+
+```sh
+apm compile --target agents --single-agents --force-instructions
+```
+
 ## Checks and tests
 
 Before you commit, run these commands. Both must pass.
