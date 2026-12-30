@@ -1,0 +1,19 @@
+{
+	"name": "vassourao-landing",
+	"build": {
+		"dockerfile": "Dockerfile",
+		"context": ".."
+	},
+	// Under rootless Docker, root in the container is your own user on the host.
+	// Any other user cannot write to the mounted repository.
+	"remoteUser": "root",
+	"init": true,
+	// All worktrees share this volume, so each package is downloaded once.
+	"mounts": [
+		"source=vassourao-landing-pnpm-store,target=/pnpm-store,type=volume"
+	],
+	"containerEnv": {
+		"PNPM_CONFIG_STORE_DIR": "/pnpm-store"
+	},
+	"postCreateCommand": "pnpm install --frozen-lockfile"
+}
