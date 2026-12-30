@@ -104,7 +104,7 @@ Thus the development server, local builds and `pages.dev` addresses do not send 
 A push to `main` publishes the site to Cloudflare Pages.
 A push does not publish the site if all changed files are in the `paths-ignore` list of [`deploy.yml`](.github/workflows/deploy.yml).
 
-Each pull request to `main` runs a dependency audit, a build, `pnpm check` and the Playwright tests.
+Each pull request to `main` runs a dependency audit, a build, `pnpm check` and the Playwright tests. If only documentation or the agent setup changed, it runs only `pnpm check`.
 
 A [separate workflow](.github/workflows/sonar.yml) scans the code with [SonarQube Cloud](https://sonarcloud.io/project/overview?id=rdca-consultoria_vassourao-landing), for each push to `main` and each pull request that is not a draft, from a fork or from Dependabot. Its results do not block a merge or a deployment. SonarQube has no full support for Astro: it does not examine the code between the `---` lines of `.astro` files.
 

@@ -9,9 +9,10 @@ on:
       - synchronize
 
 jobs:
-  # A pull request that only changes Markdown outside src/ and public/ cannot
-  # change the site or the tests, so it skips the build and the browser tests.
-  # Lint still runs, because Biome checks Markdown too.
+  # A pull request that only changes the agent setup, or Markdown outside src/ and
+  # public/, cannot change the site, the tests or the dependencies. It skips the
+  # audit, the build and the browser tests. Lint still runs, because Biome checks
+  # some of these files.
   changes:
     runs-on: ubuntu-latest
     outputs:
@@ -25,13 +26,15 @@ jobs:
         id: diff
         run: |
           files=$(git diff --name-only --no-renames HEAD^1 HEAD)
-          if grep -qvE '\.md$' <<<"$files" || grep -qE '^(src|public)/' <<<"$files"; then
+          if grep -qvE '\.md$|^\.apm/|^apm\.(yml|lock\.yaml)$' <<<"$files" || grep -qE '^(src|public)/' <<<"$files"; then
             echo "code=true" >>"$GITHUB_OUTPUT"
           else
             echo "code=false" >>"$GITHUB_OUTPUT"
           fi
 
   audit-dependencies:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
