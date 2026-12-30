@@ -27,7 +27,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:b13ae3d506ab07bdfc1dda297a34aaf45437975d7e49006558419133b0ecdc8f
+  content_hash: sha256:ad3d799c812def8cb03078fa339b2aedf29eb0b6d9f423535c7da50f2f1ce483
 - kind: project-relative
   target: copilot
   value: .github/hooks/scripts/vassourao-landing/scripts/use-nvmrc.sh
@@ -63,7 +63,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:99a4038e8660d4a932a9f7b04176665abfd01bd0c607c488ad11570eeac0498e
+  content_hash: sha256:c5088ba387c388d4ab1b6f998bd970f54a2091347d8d3b21efd49132d73bb946
 local_deployed_files:
 - .claude/hooks/vassourao-landing/scripts/use-nvmrc.sh
 - .claude/rules/commits.md
@@ -75,8 +75,8 @@ local_deployed_files:
 local_deployed_file_hashes:
   .claude/hooks/vassourao-landing/scripts/use-nvmrc.sh: sha256:a42e789dbf7d9d50960b963c8fef6bc6219657dceccf36fde0d6c644e7143891
   .claude/rules/commits.md: sha256:96b23467280a8b7c6d733a8d098a14caf4292cdf3a43695a27f93f4b10070ee4
-  .claude/rules/project.md: sha256:b13ae3d506ab07bdfc1dda297a34aaf45437975d7e49006558419133b0ecdc8f
+  .claude/rules/project.md: sha256:ad3d799c812def8cb03078fa339b2aedf29eb0b6d9f423535c7da50f2f1ce483
   .github/hooks/scripts/vassourao-landing/scripts/use-nvmrc.sh: sha256:a42e789dbf7d9d50960b963c8fef6bc6219657dceccf36fde0d6c644e7143891
   .github/hooks/vassourao-landing-node-version.json: sha256:1cb60ea8bf5825f1a2dc5a02d93e8747ca640b15332b9e28b5af95969994ff3c
   .github/instructions/commits.instructions.md: sha256:3f1c0a47095787c674fb1f5abed56a6f3480e9e979f17bbee255059790985257
-  .github/instructions/project.instructions.md: sha256:99a4038e8660d4a932a9f7b04176665abfd01bd0c607c488ad11570eeac0498e
+  .github/instructions/project.instructions.md: sha256:c5088ba387c388d4ab1b6f998bd970f54a2091347d8d3b21efd49132d73bb946
