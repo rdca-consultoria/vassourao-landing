@@ -40,7 +40,7 @@ jobs:
         with:
           # Sonar needs the full history to find new code.
           fetch-depth: 0
-      - uses: pnpm/action-setup@v6
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -50,6 +50,6 @@ jobs:
         run: pnpm install --frozen-lockfile
       # Keep this directly before the scan, because the token expires.
       - name: Get a SonarQube Cloud token
-        uses: SonarSource/sonarqube-auth-action@v1
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
       - name: Scan
-        uses: SonarSource/sonarqube-scan-action@v9
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
