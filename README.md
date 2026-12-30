@@ -63,6 +63,8 @@ pnpm check
 pnpm test:e2e
 ```
 
+If you changed only Markdown outside `src/` and `public/`, or the agent setup (`.apm/`, `apm.yml` and `apm.lock.yaml`), you can skip `pnpm test:e2e`.
+
 `pnpm check` examines the code style and format. To correct problems automatically, run `pnpm check:fix`.
 
 `pnpm test:e2e` runs the [Playwright](https://playwright.dev) tests. Before the first run, install the test browsers:
@@ -102,7 +104,7 @@ Thus the development server, local builds and `pages.dev` addresses do not send 
 A push to `main` publishes the site to Cloudflare Pages.
 A push does not publish the site if all changed files are in the `paths-ignore` list of [`deploy.yml`](.github/workflows/deploy.yml).
 
-Each pull request to `main` runs a dependency audit, a build, `pnpm check` and the Playwright tests.
+Each pull request to `main` runs a dependency audit, a build, `pnpm check` and the Playwright tests. If only documentation or the agent setup changed, it runs only `pnpm check`.
 
 A [separate workflow](.github/workflows/sonar.yml) scans the code with [SonarQube Cloud](https://sonarcloud.io/project/overview?id=rdca-consultoria_vassourao-landing), for each push to `main` and each pull request that is not a draft, from a fork or from Dependabot. Its results do not block a merge or a deployment. SonarQube has no full support for Astro: it does not examine the code between the `---` lines of `.astro` files.
 
