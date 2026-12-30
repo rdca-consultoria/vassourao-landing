@@ -1,6 +1,8 @@
 # esbuild and workerd are not in the lockfile: wrangler-action installs Wrangler
 # at deploy time and needs their build scripts.
+# core-js (via posthog-js) only prints a funding message, but pnpm fails if it is not listed.
 allowBuilds:
+  core-js: false
   esbuild: true
   sharp: true
   workerd: true

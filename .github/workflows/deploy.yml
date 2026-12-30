@@ -40,6 +40,11 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build website
         run: pnpm build
+        # Only this build gets the PostHog key, so no other build can send events.
+        # The project key is public: every visitor's browser receives it.
+        env:
+          PUBLIC_POSTHOG_KEY: phc_CoC9puNxY3J4AZxJqfBnU3to8zGwfMa5MydzDC4VipbS
+          PUBLIC_POSTHOG_HOST: https://us.i.posthog.com
       - name: Publish to Cloudflare
         id: cloudflare_deploy
         uses: cloudflare/wrangler-action@v4

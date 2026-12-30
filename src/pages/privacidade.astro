@@ -1,0 +1,37 @@
+---
+/** biome-ignore-all lint/correctness/noUnusedImports: wrong feedback due to experimental support */
+import VCCLayout from "../layouts/VCCLayout.astro";
+---
+
+<VCCLayout
+    title="Privacidade | Vassourão Cycling Club"
+    description="Como o site do Vassourão Cycling Club mede o uso das páginas e como mudar a sua escolha."
+    path="/privacidade/"
+>
+    <article class="space-y-4 text-lg leading-relaxed">
+        <h2 class="border-b-4 border-vcc-dark pb-4 text-3xl">Privacidade</h2>
+        <p>
+            O Vassourão Cycling Club quer saber como este site é usado, para poder melhorá-lo. Só medimos isso se você
+            aceitar. Se recusar, o site funciona igual.
+        </p>
+        <p>
+            Se você aceitar, registramos as páginas que você visita, os cliques, o tempo e a rolagem em cada página, de onde
+            você veio, o tipo de aparelho e navegador, o endereço IP e a localização aproximada. Um código aleatório,
+            guardado no seu navegador, reconhece as suas próximas visitas. Não pedimos o seu nome nem gravamos a sua tela.
+        </p>
+        <p>
+            Usamos o <a class="text-sky-900 underline" href="https://posthog.com/privacy">PostHog</a>, que guarda esses dados
+            nos Estados Unidos. Não usamos os dados para publicidade.
+        </p>
+        <p>
+            Você pode mudar de ideia quando quiser. Para tirar dúvidas ou pedir a exclusão dos seus dados, fale com a gente
+            no Instagram:{" "}
+            <a class="text-sky-900 underline" href="https://www.instagram.com/vassourao.ciclismo/">@vassourao.ciclismo</a>.
+        </p>
+        <button type="button" data-open-consent
+                class="cursor-pointer border-2 border-vcc-dark px-6 py-3 font-heading text-sm font-bold uppercase hover:bg-vcc-dark hover:text-white">
+            Mudar minha escolha
+        </button>
+        <p><a class="text-sky-900 underline" href="/">Voltar para a página inicial</a></p>
+    </article>
+</VCCLayout>

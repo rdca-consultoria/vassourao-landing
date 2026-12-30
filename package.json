@@ -20,6 +20,7 @@
 		"@tailwindcss/vite": "^4.3.5",
 		"astro": "^7.5.3",
 		"dotenv": "^18.0.10",
+		"posthog-js": "^1.467.14",
 		"sharp": "^0.35.6",
 		"tailwindcss": "^4.3.5"
 	},

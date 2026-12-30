@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { defineConfig, devices } from "@playwright/test";
+import { PRODUCTION_BUILD_URL, TEST_POSTHOG_KEY } from "./tests/analytics";
 
 const envSettings = {
 	baseUrl: process.env.BASE_URL ?? "http://localhost:4321/",
@@ -54,14 +55,29 @@ export default defineConfig({
     */
 
 	webServer: envSettings.enableDevServer
-		? {
-				command: "pnpm dev",
-				timeout: 120 * 1000,
-				/* Astro moves the dev server to the background when an AI agent runs it,
+		? [
+				{
+					command: "pnpm dev",
+					timeout: 120 * 1000,
+					/* Astro moves the dev server to the background when an AI agent runs it,
 				   which Playwright reports as an early exit. This keeps it in the foreground. */
-				env: { ASTRO_DEV_BACKGROUND: "1" },
-				url: envSettings.baseUrl,
-				reuseExistingServer: !envSettings.isCI,
-			}
+					env: { ASTRO_DEV_BACKGROUND: "1" },
+					url: envSettings.baseUrl,
+					reuseExistingServer: !envSettings.isCI,
+				},
+				{
+					/* The same build as the deploy, but with a key that does not exist in PostHog. */
+					command:
+						"pnpm build --outDir dist-e2e && pnpm preview --outDir dist-e2e --port 4322",
+					timeout: 120 * 1000,
+					env: {
+						ASTRO_DEV_BACKGROUND: "1",
+						PUBLIC_POSTHOG_KEY: TEST_POSTHOG_KEY,
+						PUBLIC_POSTHOG_HOST: "https://us.i.posthog.com",
+					},
+					url: PRODUCTION_BUILD_URL,
+					reuseExistingServer: false,
+				},
+			]
 		: undefined,
 });
