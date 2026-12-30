@@ -7,6 +7,11 @@ updates:
     commit-message:
       prefix: "chore"
       include: "scope"
+    groups:
+      # Workflows reference actions by major tag, so nearly every update is a major one.
+      actions:
+        patterns:
+          - "*"
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
@@ -14,3 +19,15 @@ updates:
     commit-message:
       prefix: "chore"
       include: "scope"
+    groups:
+      # Major updates match no group, so each still gets its own pull request.
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+      # CI audits every production dependency, so a pull request that fixes only one
+      # of several advisories fails.
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
