@@ -13,10 +13,3 @@ dependencies:
   mcp: []
 includes: auto
 scripts: {}
-# Runs after `apm install`, once you have run `apm lifecycle trust` in your clone.
-lifecycle:
-  post-install:
-  - type: command
-    description: Add the Claude Code settings from .apm/claude-settings.json
-    command: node .apm/scripts/claude-settings.mjs
-    timeoutSec: 30

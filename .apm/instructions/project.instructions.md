@@ -12,7 +12,7 @@ Run `pnpm check`, then `pnpm test:e2e`. Both must pass.
 ## Environment
 
 - Use the Node version in `.nvmrc`.
-- Author all agent configuration (instructions, hooks, settings) in `.apm/` and `apm.yml`. After you edit it, run `apm install`, then `apm compile --target agents --single-agents --force-instructions`, and commit the regenerated `AGENTS.md` and `apm.lock.yaml`. `.claude/` and Copilot's folders under `.github/` are generated and gitignored.
+- Author all agent configuration (instructions, hooks) in `.apm/` and `apm.yml`. After you edit it, run `apm install`, then `apm compile --target agents --single-agents --force-instructions`, and commit the regenerated `AGENTS.md` and `apm.lock.yaml`. `.claude/` and Copilot's folders under `.github/` are generated and gitignored.
 
 ## Deploys and CI
 

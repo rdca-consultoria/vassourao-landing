@@ -30,11 +30,7 @@ You need:
 
 [APM](https://microsoft.github.io/apm/) generates the configuration for AI coding agents from [`.apm/`](.apm) and [`apm.yml`](apm.yml). The files in `.claude/` and in Copilot's folders under `.github/` are not in git.
 
-After you clone the repository, read the `lifecycle` commands in `apm.yml`. Then allow them to run and generate the files:
-
-```sh
-apm lifecycle trust
-```
+After you clone the repository, generate the files:
 
 ```sh
 apm install
