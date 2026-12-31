@@ -1,28 +1,42 @@
 lockfile_version: '1'
+apm_version: 0.35.1
 dependencies:
 - repo_url: rodolphocastro/skillonomicon
   name: skillonomicon
   host: github.com
-  resolved_commit: 13cac447f3dae115d8bd978a1b89c4bb41031b7a
-  resolved_ref: v0.2.0
-  version: 0.1.0
+  resolved_commit: f7be7baca102423a9e6ae0c3ab80f6cb7cde2e6a
+  resolved_ref: v0.4.0
+  version: 0.4.0
   package_type: apm_package
   deployed_files:
   - .agents/skills/feedback-flywheel
   - .agents/skills/feedback-flywheel/SKILL.md
   - .agents/skills/feedback-flywheel/assets/session.json
+  - .claude/commands/deep-explain.md
   - .claude/skills/feedback-flywheel
   - .claude/skills/feedback-flywheel/SKILL.md
   - .claude/skills/feedback-flywheel/assets/session.json
+  - .github/prompts/deep-explain.prompt.md
   deployed_file_hashes:
-    .agents/skills/feedback-flywheel/SKILL.md: sha256:04e11d9bb99ce6d478dbd4b41621833d9e9cbbaf403e18bf9ca5fa5506a87f8c
+    .agents/skills/feedback-flywheel/SKILL.md: sha256:4a2e1a5d90befa2fcc8ebd2e86e20b46b864e8dbd9c319826e9edda2c7b3ae2e
     .agents/skills/feedback-flywheel/assets/session.json: sha256:478b395770d2a4c9678ea3ae50aa2420f41a993dfad0614b2d3ede74289d22d1
-    .claude/skills/feedback-flywheel/SKILL.md: sha256:04e11d9bb99ce6d478dbd4b41621833d9e9cbbaf403e18bf9ca5fa5506a87f8c
+    .claude/commands/deep-explain.md: sha256:00b0a78f96735df7edf4d3f5f9f2812ad9744fa9388dbc5bb941717b35329dde
+    .claude/skills/feedback-flywheel/SKILL.md: sha256:4a2e1a5d90befa2fcc8ebd2e86e20b46b864e8dbd9c319826e9edda2c7b3ae2e
     .claude/skills/feedback-flywheel/assets/session.json: sha256:478b395770d2a4c9678ea3ae50aa2420f41a993dfad0614b2d3ede74289d22d1
-  content_hash: sha256:69234e3f12c8f5f40d88abe19bd1ea50f508f4c85016b56a2e08c647a8a402c3
+    .github/prompts/deep-explain.prompt.md: sha256:4854c8abf10b4f299d8faa6c159337d0915fe3641cb528c78b21d298233ce1a8
+  content_hash: sha256:ac14270906b93c0006cc05d232101aee31df073335967dbb31e7da7d49261b4f
   skill_subset:
   - feedback-flywheel
 deployments:
+- kind: project-relative
+  target: claude
+  value: .claude/commands/deep-explain.md
+  runtime: null
+  scope: project
+  owners:
+  - rodolphocastro/skillonomicon
+  active_owner: rodolphocastro/skillonomicon
+  content_hash: sha256:00b0a78f96735df7edf4d3f5f9f2812ad9744fa9388dbc5bb941717b35329dde
 - kind: project-relative
   target: claude
   value: .claude/hooks/vassourao-landing/scripts/use-nvmrc.sh
@@ -85,7 +99,7 @@ deployments:
   owners:
   - rodolphocastro/skillonomicon
   active_owner: rodolphocastro/skillonomicon
-  content_hash: sha256:04e11d9bb99ce6d478dbd4b41621833d9e9cbbaf403e18bf9ca5fa5506a87f8c
+  content_hash: sha256:4a2e1a5d90befa2fcc8ebd2e86e20b46b864e8dbd9c319826e9edda2c7b3ae2e
 - kind: project-relative
   target: claude
   value: .claude/skills/feedback-flywheel/assets/session.json
@@ -148,7 +162,7 @@ deployments:
   owners:
   - rodolphocastro/skillonomicon
   active_owner: rodolphocastro/skillonomicon
-  content_hash: sha256:04e11d9bb99ce6d478dbd4b41621833d9e9cbbaf403e18bf9ca5fa5506a87f8c
+  content_hash: sha256:4a2e1a5d90befa2fcc8ebd2e86e20b46b864e8dbd9c319826e9edda2c7b3ae2e
 - kind: project-relative
   target: copilot
   value: .agents/skills/feedback-flywheel/assets/session.json
@@ -212,6 +226,15 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:f441e72b86ca97d30471b5e5d781cf7d9f9a57f4fd572c823a89c8d14dedbbef
+- kind: project-relative
+  target: copilot
+  value: .github/prompts/deep-explain.prompt.md
+  runtime: null
+  scope: project
+  owners:
+  - rodolphocastro/skillonomicon
+  active_owner: rodolphocastro/skillonomicon
+  content_hash: sha256:4854c8abf10b4f299d8faa6c159337d0915fe3641cb528c78b21d298233ce1a8
 local_deployed_files:
 - .agents/skills/brief-issue-session
 - .agents/skills/brief-issue-session/SKILL.md
