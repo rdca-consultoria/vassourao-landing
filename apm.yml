@@ -9,7 +9,11 @@ targets:
 - claude
 - copilot
 dependencies:
-  apm: []
+  apm:
+    - git: rodolphocastro/skillonomicon
+      ref: v0.2.0
+      skills:
+        - feedback-flywheel
   mcp: []
 includes: auto
 scripts: {}
