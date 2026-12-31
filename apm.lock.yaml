@@ -49,7 +49,25 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:fff7590777a9135bd12a486c42bbf7d455123101bc1e07f4ddd514e50a60a223
+  content_hash: sha256:4ef92ce4aa6edf51c1d064de24c7db9422bb011c9d7a5a3e8295510991933f77
+- kind: project-relative
+  target: claude
+  value: .claude/skills/brief-issue-session
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/brief-issue-session/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:536422212081dafc6b6835997b2fb90d71611fcb3be36fcbcbabd7783e4d5171
 - kind: project-relative
   target: claude
   value: .claude/skills/feedback-flywheel
@@ -78,6 +96,42 @@ deployments:
   active_owner: rodolphocastro/skillonomicon
   content_hash: sha256:478b395770d2a4c9678ea3ae50aa2420f41a993dfad0614b2d3ede74289d22d1
 - kind: project-relative
+  target: claude
+  value: .claude/skills/land-pull-request
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/land-pull-request/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:5f51fbca8543a2af092e654c26c2ef53059611b1276d4ec17558729208cbe5a9
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/brief-issue-session
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/brief-issue-session/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:536422212081dafc6b6835997b2fb90d71611fcb3be36fcbcbabd7783e4d5171
+- kind: project-relative
   target: copilot
   value: .agents/skills/feedback-flywheel
   runtime: null
@@ -104,6 +158,24 @@ deployments:
   - rodolphocastro/skillonomicon
   active_owner: rodolphocastro/skillonomicon
   content_hash: sha256:478b395770d2a4c9678ea3ae50aa2420f41a993dfad0614b2d3ede74289d22d1
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/land-pull-request
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/land-pull-request/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:5f51fbca8543a2af092e654c26c2ef53059611b1276d4ec17558729208cbe5a9
 - kind: project-relative
   target: copilot
   value: .github/hooks/scripts/vassourao-landing/scripts/use-nvmrc.sh
@@ -139,20 +211,32 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:4a80fdfd5e2dc83d72280aafcd334ba236885deaba2de08477b7a178241c4fb0
+  content_hash: sha256:277a4478a6da5ed560d0585356b7c5d1785d3f6b2cea5f9fcbdbf2b288d2fb42
 local_deployed_files:
+- .agents/skills/brief-issue-session
+- .agents/skills/brief-issue-session/SKILL.md
+- .agents/skills/land-pull-request
+- .agents/skills/land-pull-request/SKILL.md
 - .claude/hooks/vassourao-landing/scripts/use-nvmrc.sh
 - .claude/rules/commits.md
 - .claude/rules/project.md
+- .claude/skills/brief-issue-session
+- .claude/skills/brief-issue-session/SKILL.md
+- .claude/skills/land-pull-request
+- .claude/skills/land-pull-request/SKILL.md
 - .github/hooks/scripts/vassourao-landing/scripts/use-nvmrc.sh
 - .github/hooks/vassourao-landing-node-version.json
 - .github/instructions/commits.instructions.md
 - .github/instructions/project.instructions.md
 local_deployed_file_hashes:
+  .agents/skills/brief-issue-session/SKILL.md: sha256:536422212081dafc6b6835997b2fb90d71611fcb3be36fcbcbabd7783e4d5171
+  .agents/skills/land-pull-request/SKILL.md: sha256:5f51fbca8543a2af092e654c26c2ef53059611b1276d4ec17558729208cbe5a9
   .claude/hooks/vassourao-landing/scripts/use-nvmrc.sh: sha256:a42e789dbf7d9d50960b963c8fef6bc6219657dceccf36fde0d6c644e7143891
   .claude/rules/commits.md: sha256:96b23467280a8b7c6d733a8d098a14caf4292cdf3a43695a27f93f4b10070ee4
-  .claude/rules/project.md: sha256:fff7590777a9135bd12a486c42bbf7d455123101bc1e07f4ddd514e50a60a223
+  .claude/rules/project.md: sha256:4ef92ce4aa6edf51c1d064de24c7db9422bb011c9d7a5a3e8295510991933f77
+  .claude/skills/brief-issue-session/SKILL.md: sha256:536422212081dafc6b6835997b2fb90d71611fcb3be36fcbcbabd7783e4d5171
+  .claude/skills/land-pull-request/SKILL.md: sha256:5f51fbca8543a2af092e654c26c2ef53059611b1276d4ec17558729208cbe5a9
   .github/hooks/scripts/vassourao-landing/scripts/use-nvmrc.sh: sha256:a42e789dbf7d9d50960b963c8fef6bc6219657dceccf36fde0d6c644e7143891
   .github/hooks/vassourao-landing-node-version.json: sha256:1cb60ea8bf5825f1a2dc5a02d93e8747ca640b15332b9e28b5af95969994ff3c
   .github/instructions/commits.instructions.md: sha256:3f1c0a47095787c674fb1f5abed56a6f3480e9e979f17bbee255059790985257
-  .github/instructions/project.instructions.md: sha256:4a80fdfd5e2dc83d72280aafcd334ba236885deaba2de08477b7a178241c4fb0
+  .github/instructions/project.instructions.md: sha256:277a4478a6da5ed560d0585356b7c5d1785d3f6b2cea5f9fcbdbf2b288d2fb42
