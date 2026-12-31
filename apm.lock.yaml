@@ -1,5 +1,27 @@
 lockfile_version: '1'
-dependencies: []
+dependencies:
+- repo_url: rodolphocastro/skillonomicon
+  name: skillonomicon
+  host: github.com
+  resolved_commit: 13cac447f3dae115d8bd978a1b89c4bb41031b7a
+  resolved_ref: v0.2.0
+  version: 0.1.0
+  package_type: apm_package
+  deployed_files:
+  - .agents/skills/feedback-flywheel
+  - .agents/skills/feedback-flywheel/SKILL.md
+  - .agents/skills/feedback-flywheel/assets/session.json
+  - .claude/skills/feedback-flywheel
+  - .claude/skills/feedback-flywheel/SKILL.md
+  - .claude/skills/feedback-flywheel/assets/session.json
+  deployed_file_hashes:
+    .agents/skills/feedback-flywheel/SKILL.md: sha256:04e11d9bb99ce6d478dbd4b41621833d9e9cbbaf403e18bf9ca5fa5506a87f8c
+    .agents/skills/feedback-flywheel/assets/session.json: sha256:478b395770d2a4c9678ea3ae50aa2420f41a993dfad0614b2d3ede74289d22d1
+    .claude/skills/feedback-flywheel/SKILL.md: sha256:04e11d9bb99ce6d478dbd4b41621833d9e9cbbaf403e18bf9ca5fa5506a87f8c
+    .claude/skills/feedback-flywheel/assets/session.json: sha256:478b395770d2a4c9678ea3ae50aa2420f41a993dfad0614b2d3ede74289d22d1
+  content_hash: sha256:69234e3f12c8f5f40d88abe19bd1ea50f508f4c85016b56a2e08c647a8a402c3
+  skill_subset:
+  - feedback-flywheel
 deployments:
 - kind: project-relative
   target: claude
@@ -27,7 +49,61 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:73b1ee37848446fb668fe95412c09f3a36cad40c25e723bee79f72669420028f
+  content_hash: sha256:fff7590777a9135bd12a486c42bbf7d455123101bc1e07f4ddd514e50a60a223
+- kind: project-relative
+  target: claude
+  value: .claude/skills/feedback-flywheel
+  runtime: null
+  scope: project
+  owners:
+  - rodolphocastro/skillonomicon
+  active_owner: rodolphocastro/skillonomicon
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/feedback-flywheel/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - rodolphocastro/skillonomicon
+  active_owner: rodolphocastro/skillonomicon
+  content_hash: sha256:04e11d9bb99ce6d478dbd4b41621833d9e9cbbaf403e18bf9ca5fa5506a87f8c
+- kind: project-relative
+  target: claude
+  value: .claude/skills/feedback-flywheel/assets/session.json
+  runtime: null
+  scope: project
+  owners:
+  - rodolphocastro/skillonomicon
+  active_owner: rodolphocastro/skillonomicon
+  content_hash: sha256:478b395770d2a4c9678ea3ae50aa2420f41a993dfad0614b2d3ede74289d22d1
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/feedback-flywheel
+  runtime: null
+  scope: project
+  owners:
+  - rodolphocastro/skillonomicon
+  active_owner: rodolphocastro/skillonomicon
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/feedback-flywheel/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - rodolphocastro/skillonomicon
+  active_owner: rodolphocastro/skillonomicon
+  content_hash: sha256:04e11d9bb99ce6d478dbd4b41621833d9e9cbbaf403e18bf9ca5fa5506a87f8c
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/feedback-flywheel/assets/session.json
+  runtime: null
+  scope: project
+  owners:
+  - rodolphocastro/skillonomicon
+  active_owner: rodolphocastro/skillonomicon
+  content_hash: sha256:478b395770d2a4c9678ea3ae50aa2420f41a993dfad0614b2d3ede74289d22d1
 - kind: project-relative
   target: copilot
   value: .github/hooks/scripts/vassourao-landing/scripts/use-nvmrc.sh
@@ -63,7 +139,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:1fd024ac75ae6f5d5c2c81c03d4f6f720379ba1e852e83451335bb0e646f16d1
+  content_hash: sha256:4a80fdfd5e2dc83d72280aafcd334ba236885deaba2de08477b7a178241c4fb0
 local_deployed_files:
 - .claude/hooks/vassourao-landing/scripts/use-nvmrc.sh
 - .claude/rules/commits.md
@@ -75,8 +151,8 @@ local_deployed_files:
 local_deployed_file_hashes:
   .claude/hooks/vassourao-landing/scripts/use-nvmrc.sh: sha256:a42e789dbf7d9d50960b963c8fef6bc6219657dceccf36fde0d6c644e7143891
   .claude/rules/commits.md: sha256:96b23467280a8b7c6d733a8d098a14caf4292cdf3a43695a27f93f4b10070ee4
-  .claude/rules/project.md: sha256:73b1ee37848446fb668fe95412c09f3a36cad40c25e723bee79f72669420028f
+  .claude/rules/project.md: sha256:fff7590777a9135bd12a486c42bbf7d455123101bc1e07f4ddd514e50a60a223
   .github/hooks/scripts/vassourao-landing/scripts/use-nvmrc.sh: sha256:a42e789dbf7d9d50960b963c8fef6bc6219657dceccf36fde0d6c644e7143891
   .github/hooks/vassourao-landing-node-version.json: sha256:1cb60ea8bf5825f1a2dc5a02d93e8747ca640b15332b9e28b5af95969994ff3c
   .github/instructions/commits.instructions.md: sha256:3f1c0a47095787c674fb1f5abed56a6f3480e9e979f17bbee255059790985257
-  .github/instructions/project.instructions.md: sha256:1fd024ac75ae6f5d5c2c81c03d4f6f720379ba1e852e83451335bb0e646f16d1
+  .github/instructions/project.instructions.md: sha256:4a80fdfd5e2dc83d72280aafcd334ba236885deaba2de08477b7a178241c4fb0

@@ -10,6 +10,7 @@ on:
       - ".run/**"
       - ".devcontainer/**"
       - ".apm/**"
+      - ".agents/feedback/**"
       - "apm.yml"
       - "apm.lock.yaml"
       - ".env.sample"
