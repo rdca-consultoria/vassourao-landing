@@ -9,12 +9,13 @@ Merge only a pull request that the user has approved. If you only have to remove
 
 ## 1. Before the merge
 
-1. If it is a draft, mark it ready (`gh pr ready <number>`). This starts the Sonar scan.
-2. Wait for all checks on the latest commit. A draft, a fork or Dependabot gets no scan.
-3. Read what Sonar reports. Both lists are public:
+1. Record the feedback from the user's review, as "Handing off work" says. Do this first, because a new commit restarts the checks.
+2. If it is a draft, mark it ready (`gh pr ready <number>`). This starts the Sonar scan.
+3. Wait for all checks on the latest commit. A draft, a fork or Dependabot gets no scan.
+4. Read what Sonar reports. Both lists are public:
    - `https://sonarcloud.io/api/issues/search?componentKeys=rdca-consultoria_vassourao-landing&resolved=false&pullRequest=<number>`
    - `https://sonarcloud.io/api/hotspots/search?projectKey=rdca-consultoria_vassourao-landing&pullRequest=<number>`
-4. If a check fails, or you have to push a fix, tell the user before you merge.
+5. If a check fails, or you have to push a fix, tell the user before you merge.
 
 ## 2. Merge
 

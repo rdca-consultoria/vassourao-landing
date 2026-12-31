@@ -36,6 +36,8 @@ Work in your own worktree, on a branch from `origin/main`. Title commits and pul
 
 When you finish work for the user to review, open a draft pull request and give them the link without asking first, so that they can review it on GitHub. If you have open questions that could really change the implementation, ask them before you open it. This does not permit a merge. When the user approves one, use the `land-pull-request` skill.
 
+The user's review is feedback, whether they approve or request changes. If it holds something that a future session should know, record it with the `feedback-flywheel` skill in the same pull request.
+
 ## Environment
 
 - Use the Node version in `.nvmrc`.
