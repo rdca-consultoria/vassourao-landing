@@ -16,6 +16,10 @@ You can skip `pnpm test:e2e` only if every changed file is one of these, because
 
 If the machine lacks Node, pnpm or the Playwright browsers, run them in the dev container.
 
+## Handing off work
+
+When you finish work for the user to review, open a draft pull request and give them the link without asking first, so that they can review it on GitHub. If you have open questions that could really change the implementation, ask them before you open it. This does not permit a merge.
+
 ## Environment
 
 - Use the Node version in `.nvmrc`.
