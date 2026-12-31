@@ -12,7 +12,8 @@
 			"!apm.yml",
 			"!apm.lock.yaml",
 			"!AGENTS.md",
-			"!.apm/instructions"
+			"!.apm/instructions",
+			"!.apm/skills"
 		]
 	},
 	"formatter": {
